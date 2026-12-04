@@ -1,0 +1,64 @@
+# Henter værmeldingen for vannene på Nordmarka-siden fra MET (samme data som Yr.no)
+# og lagrer dem som yr_forecast*.json i repoet. yr_forecast.json (Sognsvann) brukes også av index.html.
+# Nettsidene leser disse filene ved oppstart.
+name: Hent værmelding
+
+on:
+  schedule:
+    # Hver dag kl. 04:00 UTC (05:00/06:00 norsk tid).
+    # Bare mandager: bytt til  - cron: '0 4 * * 1'
+    - cron: '0 4 * * *'
+  workflow_dispatch:   # gjør det mulig å kjøre manuelt fra Actions-fanen
+
+permissions:
+  contents: write
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Last ned værmelding fra api.met.no
+        run: |
+          # hent <lat> <lon> <høyde> <utfil>
+          hent () {
+            # MET krever en User-Agent som identifiserer appen og en kontakt
+            curl --fail --silent --show-error --retry 3 --retry-delay 10 \
+              -A "isbadingsognsvann/1.0 github.com/DoktorYmir/isbadingsognsvann" \
+              "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=$1&lon=$2&altitude=$3" \
+              -o raw.json
+            # Behold bare feltene nettsidene bruker (mindre fil, raskere lasting)
+            jq '{properties: {
+                meta: .properties.meta,
+                timeseries: [.properties.timeseries[] | {
+                  time,
+                  data: {
+                    instant: {details: (.data.instant.details | {air_temperature, cloud_area_fraction, wind_speed, wind_from_direction})},
+                    next_1_hours: (if .data.next_1_hours then {summary: .data.next_1_hours.summary, details: {precipitation_amount: .data.next_1_hours.details.precipitation_amount}} else null end),
+                    next_6_hours: (if .data.next_6_hours then {summary: .data.next_6_hours.summary, details: {precipitation_amount: .data.next_6_hours.details.precipitation_amount}} else null end)
+                  }
+                }]
+              }}' raw.json > "$4"
+            rm raw.json
+          }
+          hent 59.993 10.783 149 yr_forecast_maridal.json      # Maridalsvannet
+          hent 60.07274 10.66183 337 yr_forecast_bjornsjoen.json   # Bjørnsjøen
+          hent 60.021 10.767 283 yr_forecast_oyungen.json      # Øyungen
+          hent 59.99732 10.66888 396 yr_forecast_tryvann.json      # Store Tryvannet
+          hent 59.975 10.73 183 yr_forecast.json              # Sognsvann
+          hent 59.975 10.815 290 yr_forecast_trollvann.json    # Trollvann
+          hent 60.07 10.85 293 yr_forecast_aklungen.json     # Store Åklungen
+          hent 59.995 10.655 428 yr_forecast_kopperhaug.json   # Kopperhaugtjernet
+          hent 59.991 10.723 248 yr_forecast_banntjern.json    # Bånntjern
+          hent 59.981468 10.738372 221 yr_forecast_nblank.json       # Nedre Blanksjø
+          hent 59.989706 10.732997 284 yr_forecast_oblank.json       # Øvre Blanksjø
+
+      - name: Lagre i repoet
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add yr_forecast*.json
+          git diff --cached --quiet && echo "Ingen endring" && exit 0
+          git commit -m "Oppdater værmelding $(date -u +%Y-%m-%d)"
+          git push
