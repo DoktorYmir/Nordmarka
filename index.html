@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-/* Nordmarka-v01 /*
 <html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nordmarka – vanntemperatur og is</title>
+    <title>Nordmarka – temperaturer i vann og tjern kommende uke</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -153,7 +152,7 @@
     <div class="hero-overlay">
         <div class="hero-text">
             <h1>Nordmarka</h1>
-            <p>Estimert vanntemperatur og islegging den neste uken</p>
+            <p>Temperaturer i vann og tjern kommende uke</p>
         </div>
     </div>
 </div>
@@ -766,34 +765,34 @@ function parseCSVDate(str) {
 }
 
 // ── VANNENE ───────────────────────────────────────────────────────────────
-// areal i km², moh. = høyde over havet. «omtrent: true» betyr at koordinatene er anslått.
+// Rekkefølge: omtrent fra vest til øst. areal i km², moh. = høyde over havet. «omtrent: true» betyr at koordinatene er anslått.
 // Yr-prognosen hentes for hvert vanns koordinater og høyde.
 const REPO_RAW = 'https://raw.githubusercontent.com/DoktorYmir/isbadingsognsvann/main/';
 const MEASUREMENTS_CSV = 'vanntemp_nordmarka.csv';
 
 const LAKES = [
-    { id: 'maridal',    navn: 'Maridalsvannet',    lat: 59.993,    lon: 10.783,    moh: 149, areal: 3.9,
-      kort: 'Stort og dypt drikkevann, åpent for vind. Bading er ikke tillatt.' },
-    { id: 'bjornsjoen', navn: 'Bjørnsjøen',        lat: 60.07274,  lon: 10.66183,  moh: 337, areal: 2.53,
-      kort: 'Stor sjø langt nord i Marka' },
-    { id: 'oyungen',    navn: 'Øyungen',           lat: 60.021,    lon: 10.767,    moh: 283, areal: 0.75, omtrent: true,
-      kort: 'Middels stor sjø i indre Nordmarka' },
     { id: 'tryvann',    navn: 'Store Tryvannet',   lat: 59.99732,  lon: 10.66888,  moh: 396, areal: 0.45,
       kort: 'Høyt og kaldt, ved Tryvannshøyden' },
-    { id: 'sognsvann',  navn: 'Sognsvann',         lat: 59.975,    lon: 10.730,    moh: 183, areal: 0.33,
-      kort: 'Kalibrert mot isdatoer 1985–2025', forecastFile: 'yr_forecast.json' },
-    { id: 'trollvann',  navn: 'Trollvann',         lat: 59.975,    lon: 10.815,    moh: 290, areal: 0.22, omtrent: true,
-      kort: 'Lite skogsvann' },
-    { id: 'aklungen',   navn: 'Store Åklungen',    lat: 60.070,    lon: 10.850,    moh: 293, areal: 0.1351, omtrent: true,
-      kort: 'Lite skogsvann' },
     { id: 'kopperhaug', navn: 'Kopperhaugtjernet', lat: 59.995,    lon: 10.655,    moh: 428, areal: 0.0109, omtrent: true,
       kort: 'Høyest av vannene, lite tjern' },
     { id: 'banntjern',  navn: 'Bånntjern',         lat: 59.991,    lon: 10.723,    moh: 248, areal: 0.0096, omtrent: true,
       kort: 'Lite tjern i god le for vinden' },
-    { id: 'nblank',     navn: 'Nedre Blanksjø',    lat: 59.981468, lon: 10.738372, moh: 221, areal: 0.0073,
-      kort: 'Lite tjern like nord for Sognsvann' },
+    { id: 'sognsvann',  navn: 'Sognsvann',         lat: 59.975,    lon: 10.730,    moh: 183, areal: 0.33,
+      kort: 'Kalibrert mot isdatoer 1985–2025', forecastFile: 'yr_forecast.json' },
     { id: 'oblank',     navn: 'Øvre Blanksjø',     lat: 59.989706, lon: 10.732997, moh: 284, areal: 0.0022,
       kort: 'Det minste tjernet, svært skjermet' },
+    { id: 'nblank',     navn: 'Nedre Blanksjø',    lat: 59.981468, lon: 10.738372, moh: 221, areal: 0.0073,
+      kort: 'Lite tjern like nord for Sognsvann' },
+    { id: 'aklungen',   navn: 'Store Åklungen',    lat: 60.070,    lon: 10.850,    moh: 293, areal: 0.1351, omtrent: true,
+      kort: 'Lite skogsvann' },
+    { id: 'bjornsjoen', navn: 'Bjørnsjøen',        lat: 60.07274,  lon: 10.66183,  moh: 337, areal: 2.53,
+      kort: 'Stor sjø langt nord i Marka' },
+    { id: 'oyungen',    navn: 'Øyungen',           lat: 60.021,    lon: 10.767,    moh: 283, areal: 0.75, omtrent: true,
+      kort: 'Middels stor sjø i indre Nordmarka' },
+    { id: 'maridal',    navn: 'Maridalsvannet',    lat: 59.993,    lon: 10.783,    moh: 149, areal: 3.9,
+      kort: 'Stort og dypt drikkevann, åpent for vind. Bading er ikke tillatt.' },
+    { id: 'trollvann',  navn: 'Trollvann',         lat: 59.975,    lon: 10.815,    moh: 290, areal: 0.22, omtrent: true,
+      kort: 'Lite skogsvann' },
 ];
 
 // ── PARAMETERE UT FRA AREAL ───────────────────────────────────────────────
@@ -960,15 +959,26 @@ function parseMeasurementsCSV(text) {
     return byLake;
 }
 
+// Leter først ved siden av siden (GitHub Pages), deretter i repoets main-gren.
+// measStatus: 'ok' | 'missing' (finnes ikke) | 'error' (nett- eller lesefeil)
+let measStatus = 'missing';
 async function loadMeasurements() {
-    try {
-        const resp = await fetchWithTimeout(REPO_RAW + MEASUREMENTS_CSV + '?nocache=' + Date.now(), 8000);
-        if (resp.status === 404) return;
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const byLake = parseMeasurementsCSV(await resp.text());
-        LAKES.forEach(l => { l.measurements = byLake[l.id] || []; });
-    } catch (err) {
-        console.warn('Målefilen kunne ikke leses:', err);
+    const urls = [MEASUREMENTS_CSV, REPO_RAW + MEASUREMENTS_CSV];
+    for (const url of urls) {
+        try {
+            const resp = await fetchWithTimeout(url + '?nocache=' + Date.now(), 8000);
+            if (resp.status === 404) continue;
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const text = await resp.text();
+            if (!/^\uFEFF?\s*dato/i.test(text)) continue;   // f.eks. en 404-side i HTML
+            const byLake = parseMeasurementsCSV(text);
+            LAKES.forEach(l => { l.measurements = byLake[l.id] || []; });
+            measStatus = 'ok';
+            return;
+        } catch (err) {
+            console.warn(`Målefilen kunne ikke leses fra ${url}:`, err);
+            measStatus = 'error';
+        }
     }
 }
 
@@ -1162,8 +1172,10 @@ function renderLake(lake) {
         note.textContent = `Starter fra målingen ${formatNorDate(start.date)} (${start.iced ? 'islagt' : fmtNum(start.temp) + ' °C'}).`;
     } else if (n) {
         note.textContent = `Siste måling er eldre enn ${CALIBRATION_DAYS} dager (${formatNorDate(start.latest.date)}). Starter fra modellert tilstand samme dato i fjor.`;
+    } else if (measStatus === 'ok') {
+        note.textContent = 'Ingen målinger for dette vannet ennå. Starter fra modellert tilstand samme dato i fjor.';
     } else {
-        note.textContent = 'Ingen målinger ennå. Starter fra modellert tilstand samme dato i fjor.';
+        note.textContent = 'Målefilen ble ikke funnet. Starter fra modellert tilstand samme dato i fjor.';
     }
 }
 
@@ -1181,6 +1193,8 @@ function updateStatus() {
         text = `Værmelding fra Yr/MET, oppdatert ${oldest.toLocaleString('nb-NO', { timeZone: 'Europe/Oslo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.`;
     }
     if (missing.length) text += ` Mangler værmelding for ${missing.join(', ')}.`;
+    if (measStatus === 'missing') text += ` Fant ikke ${MEASUREMENTS_CSV} – målingene brukes ikke.`;
+    if (measStatus === 'error')   text += ` Klarte ikke å lese ${MEASUREMENTS_CSV} – målingene brukes ikke.`;
     setStatus(text.trim() || 'Fant ingen værmelding. Prøv «Oppdater værmelding» nederst på siden.');
 }
 
