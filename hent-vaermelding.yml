@@ -53,6 +53,7 @@ jobs:
           hent 59.991 10.723 248 yr_forecast_banntjern.json    # Bånntjern
           hent 59.981468 10.738372 221 yr_forecast_nblank.json       # Nedre Blanksjø
           hent 59.989706 10.732997 284 yr_forecast_oblank.json       # Øvre Blanksjø
+          hent 59.975976 10.738325 202 yr_forecast_svartkulp.json    # Svartkulp
 
       - name: Lagre i repoet
         run: |
