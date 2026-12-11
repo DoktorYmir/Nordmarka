@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordmarka – modellen mot observert is tidligere år</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-card:     #eef8fd;
+            --blue-dark:   #0d3a5c;
+            --blue-mid:    #1a6a9a;
+            --blue-accent: #1e8fc0;
+            --border:      #aad4ea;
+            --text:        #0d3a5c;
+            --muted:       #4a7a9b;
+            --shadow:      rgba(13,58,92,0.10);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: linear-gradient(to right, #d6eef8 0%, #b8d8ed 50%, #9ac4e0 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+        }
+        main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+        .tilbake { display: inline-block; margin-bottom: 14px; color: var(--blue-mid); font-size: 0.9rem; text-decoration: none; }
+        .tilbake:hover { text-decoration: underline; }
+        h1 { font-family: 'Lora', serif; font-weight: 600; font-size: 1.8rem; color: var(--blue-dark); margin-bottom: 8px; }
+        .ingress { color: var(--muted); max-width: 70ch; line-height: 1.5; margin-bottom: 18px; }
+        .ingress p + p { margin-top: 8px; }
+
+        .lake-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; }
+        .chip {
+            text-decoration: none; background: #fff; border: 1px solid var(--border); border-radius: 999px;
+            padding: 5px 11px; font-size: 0.82rem; color: var(--blue-dark);
+        }
+        .chip:hover { border-color: var(--blue-accent); }
+        .chip span { color: var(--muted); margin-left: 4px; }
+
+        section.vann {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 2px 10px var(--shadow); padding: 20px 20px 8px; margin-bottom: 22px;
+            scroll-margin-top: 16px;
+        }
+        section.vann h2 { font-family: 'Lora', serif; font-weight: 600; font-size: 1.35rem; }
+        section.vann .meta { color: var(--muted); font-size: 0.85rem; margin: 2px 0 14px; }
+        figure { margin: 0 0 18px; }
+        figure img {
+            width: 100%; height: auto; display: block; background: #fff;
+            border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in;
+        }
+        figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 5px; }
+
+        .status { color: var(--muted); font-size: 0.9rem; }
+        .tom { background: #fff8e6; border: 1px solid #f0d9a0; border-radius: 10px; padding: 14px 16px; line-height: 1.5; }
+        code { font-size: 0.85em; background: rgba(255,255,255,0.7); padding: 1px 4px; border-radius: 4px; }
+
+        dialog { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
+        dialog::backdrop { background: rgba(13,58,92,0.85); }
+        dialog img { max-width: 96vw; max-height: 92vh; display: block; border-radius: 6px; background: #fff; }
+        dialog p { color: #fff; text-align: center; margin-top: 6px; font-size: 0.9rem; }
+
+        footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+        @media (max-width: 600px) { h1 { font-size: 1.45rem; } section.vann { padding: 16px 12px 4px; } }
+    </style>
+</head>
+<body>
+<main>
+    <a class="tilbake" href="index.html">← Tilbake til prognosene</a>
+    <h1>Hvordan har modellen truffet tidligere år?</h1>
+    <div class="ingress">
+        <p>For vannene der Regobs har registrert isdatoer, er modellen kjørt med døgnverdier fra Blindern for hver sesong. Figurene viser lufttemperaturen ved vannet (grå), modellert vanntemperatur (blå) og perioden modellen har is på vannet (lys blå bakgrunn). Stiplede linjer er observert islegging (svart) og isfritt (rød).</p>
+        <p>Klikk på en figur for å se den i full størrelse.</p>
+    </div>
+    <nav class="lake-nav" id="nav"></nav>
+    <div id="innhold"><p class="status">Ser etter figurer …</p></div>
+    <footer>Data: Regobs.no (NVE) og MET/seklima.met.no (CC BY 4.0). Figurer laget med notebooken <code>nordmarka_kalibrering.ipynb</code>.</footer>
+</main>
+
+<dialog id="zoom"><img alt=""><p></p></dialog>
+
+<script>
+// ── INNSTILLINGER ─────────────────────────────────────────────────────────
+// Mappen med figurene, relativt til denne fila.
+const MAPPE = 'figurer/';
+// Filendelser som prøves, i denne rekkefølgen.
+const ENDELSER = ['jpg', 'jpeg', 'png'];
+// Sesonger det letes etter (startår). 2008 = sesongen 2008/09.
+const FRA_AAR = 1985, TIL_AAR = new Date().getFullYear();
+
+// Filnavn: <id>_<startår>.<endelse>, f.eks. svartkulp_2008.jpg for sesongen 2008/09.
+// Rekkefølgen her er rekkefølgen på siden.
+const VANN = [
+    { id: 'sognsvann',  navn: 'Sognsvann',         moh: 183 },
+    { id: 'svartkulp',  navn: 'Svartkulp',         moh: 202 },
+    { id: 'nblank',     navn: 'Nedre Blanksjø',    moh: 221 },
+    { id: 'oblank',     navn: 'Øvre Blanksjø',     moh: 284 },
+    { id: 'banntjern',  navn: 'Bånntjern',         moh: 248 },
+    { id: 'tryvann',    navn: 'Store Tryvannet',   moh: 396 },
+    { id: 'kopperhaug', navn: 'Kobberhaugtjernet', moh: 428 },
+    { id: 'maridal',    navn: 'Maridalsvannet',    moh: 149 },
+    { id: 'trollvann',  navn: 'Trollvann',         moh: 290 },
+    { id: 'oyungen',    navn: 'Øyungen',           moh: 283 },
+    { id: 'aklungen',   navn: 'Store Åklungen',    moh: 293 },
+    { id: 'bjornsjoen', navn: 'Bjørnsjøen',        moh: 337 },
+];
+
+// Vil du heller liste filene selv (raskere, ingen søk), fyll inn her, f.eks.
+//   svartkulp: ['svartkulp_2008.jpg', 'svartkulp_2016.jpg'],
+// Vann som står her, letes ikke etter.
+const FILER = {
+};
+// ──────────────────────────────────────────────────────────────────────────
+
+const sesong = aar => `${aar}/${String(aar + 1).slice(2)}`;
+
+function finnesBilde(src) {
+    return new Promise(res => {
+        const img = new Image();
+        img.onload = () => res(true);
+        img.onerror = () => res(false);
+        img.src = src;
+    });
+}
+
+async function finnFigurer(v) {
+    if (FILER[v.id]) {
+        return FILER[v.id].map(f => {
+            const m = f.match(/_(\d{4})(?:-\d{2})?\./);
+            return { src: MAPPE + f, aar: m ? +m[1] : null };
+        });
+    }
+    const funn = await Promise.all(
+        Array.from({ length: TIL_AAR - FRA_AAR + 1 }, (_, i) => FRA_AAR + i).map(async aar => {
+            const navn = `${v.id}_${aar}`;
+            for (const e of ENDELSER) {
+                if (await finnesBilde(`${MAPPE}${navn}.${e}`)) return { src: `${MAPPE}${navn}.${e}`, aar };
+            }
+            return null;
+        }));
+    return funn.filter(Boolean);
+}
+
+function figurHtml(v, f) {
+    const tekst = f.aar ? `${v.navn} ${sesong(f.aar)}` : v.navn;
+    return `<figure><img src="${f.src}" alt="Modellert og observert is, ${tekst}" loading="lazy">
+            <figcaption>${f.aar ? 'Sesongen ' + sesong(f.aar) : f.src}</figcaption></figure>`;
+}
+
+async function init() {
+    const resultat = await Promise.all(VANN.map(async v => ({ v, fig: await finnFigurer(v) })));
+    const med = resultat.filter(r => r.fig.length);
+    const innhold = document.getElementById('innhold');
+    if (!med.length) {
+        innhold.innerHTML = `<div class="tom">Fant ingen figurer i <code>${MAPPE}</code>. Legg bildene der med navn som
+            <code>svartkulp_2008.jpg</code> (vannets id og startåret for sesongen),
+            eller list filene i <code>FILER</code> øverst i skriptet. Merk at søket ikke virker når fila åpnes direkte fra disken
+            i enkelte nettlesere; legg den i repoet sammen med bildene.</div>`;
+        return;
+    }
+    document.getElementById('nav').innerHTML = med.map(({ v, fig }) =>
+        `<a class="chip" href="#vann-${v.id}">${v.navn}<span>${fig.length}</span></a>`).join('');
+    innhold.innerHTML = med.map(({ v, fig }) => {
+        const aar = fig.map(f => f.aar).filter(Boolean);
+        const spenn = aar.length ? ` · ${aar.length === 1 ? 'sesongen ' + sesong(aar[0]) : `${aar.length} sesonger, ${sesong(Math.min(...aar))}–${sesong(Math.max(...aar))}`}` : '';
+        return `<section class="vann" id="vann-${v.id}">
+                    <h2>${v.navn}</h2>
+                    <p class="meta">${v.moh} moh.${spenn}</p>
+                    ${fig.sort((a, b) => (a.aar ?? 0) - (b.aar ?? 0)).map(f => figurHtml(v, f)).join('')}
+                </section>`;
+    }).join('');
+}
+
+// forstørr ved klikk
+const zoom = document.getElementById('zoom');
+document.addEventListener('click', e => {
+    const img = e.target.closest('figure img');
+    if (img) {
+        zoom.querySelector('img').src = img.src;
+        zoom.querySelector('p').textContent = img.closest('figure').querySelector('figcaption').textContent;
+        zoom.showModal();
+    } else if (e.target.closest('dialog')) {
+        zoom.close();
+    }
+});
+
+init();
+</script>
+</body>
+</html>
