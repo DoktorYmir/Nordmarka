@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordmarka – temperaturer i vann og tjern kommende uke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:          #d6eef8;
+            --bg-light:    #e8f6fc;
+            --bg-card:     #eef8fd;
+            --blue-dark:   #0d3a5c;
+            --blue-mid:    #1a6a9a;
+            --blue-accent: #1e8fc0;
+            --border:      #aad4ea;
+            --text:        #0d3a5c;
+            --muted:       #4a7a9b;
+            --today-bg:    #1a6a9a;
+            --shadow:      rgba(13,58,92,0.10);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: linear-gradient(to right, #d6eef8 0%, #b8d8ed 50%, #9ac4e0 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* HERO */
+        .hero { position: relative; width: 100%; height: 280px; overflow: hidden; background: linear-gradient(160deg, #2a6f97 0%, #0d3a5c 100%); }
+        .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 35%, rgba(13,58,92,0.68) 100%);
+            display: flex; align-items: flex-end; padding: 24px 28px;
+        }
+        .hero-text h1 {
+            font-family: 'Lora', serif; font-size: 2.4rem; font-weight: 600;
+            color: #fff; letter-spacing: -0.02em; line-height: 1.1;
+        }
+        .hero-text p { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin-top: 3px; }
+
+        /* LAYOUT */
+        .main { max-width: 760px; margin: 0 auto; padding: 24px 18px 52px; }
+        /* CARD */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .card h2 {
+            font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600;
+            color: var(--blue-dark); margin-bottom: 4px;
+        }
+        .card .subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+        /* FORECAST */
+        .forecast-container {
+            display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px;
+            scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+        }
+        .day-card {
+            min-width: 100px; background: var(--bg-light); border: 1px solid var(--border);
+            border-radius: 10px; padding: 12px 8px; text-align: center; flex-shrink: 0;
+        }
+        .day-card.today { background: var(--today-bg); border-color: var(--today-bg); }
+        .day-card .day-name { font-weight: 600; font-size: 0.82rem; color: var(--blue-dark); }
+        .day-card.today .day-name { color: #fff; }
+        .day-card .day-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+        .day-card.today .day-date { color: rgba(255,255,255,0.65); }
+        .day-card .weather-icon { font-size: 1.8rem; margin: 5px 0; }
+        .day-card .temp-air { font-size: 0.75rem; color: var(--muted); }
+        .day-card.today .temp-air { color: rgba(255,255,255,0.7); }
+        .day-card .temp-water { font-size: 1.25rem; font-weight: 600; color: var(--blue-dark); margin-top: 3px; }
+        .day-card.today .temp-water { color: #fff; }
+        .day-card .ice-label { font-size: 0.68rem; color: #1a9ed4; margin-top: 2px; }
+        .day-card.today .ice-label { color: #7ee8ff; }
+
+        /* BUTTONS */
+        .btn-refresh { background: var(--blue-accent); color: #fff; }
+        .btn:disabled { opacity: 0.6; cursor: wait; }
+        .btn:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: 2px; }
+        .refresh-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 12px; margin: 4px 0 8px;
+        }
+        .refresh-status { font-size: 0.82rem; color: var(--muted); }
+
+        /* GITHUB NOTE */
+        .github-note {
+            background: var(--bg-light); border: 1px solid var(--border); border-radius: 10px;
+            padding: 12px 16px; font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .github-note .gh-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+
+        /* VANN-PANEL */
+        .lake-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+        .lake-meta { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+        .lake-note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+        .lake-note:empty { display: none; }
+        .loading { color: var(--muted); font-size: 0.9rem; }
+        .status-line { text-align: center; font-size: 0.85rem; color: var(--blue-dark); margin: 0 0 16px; }
+        /* OVERSIKT */
+        .lake-nav { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin: 0 0 18px; }
+        .chip {
+            display: inline-flex; align-items: baseline; gap: 6px; text-decoration: none;
+            background: #fff; border: 1px solid var(--border); border-radius: 999px;
+            padding: 5px 11px; font-size: 0.82rem; color: var(--blue-dark);
+        }
+        .chip:hover { border-color: var(--blue-accent); }
+        .chip:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: 2px; }
+        .chip-val { font-weight: 600; color: var(--blue-mid); font-variant-numeric: tabular-nums; }
+        .history-link { display: inline-block; margin: -4px 0 12px; font-size: 0.85rem; color: var(--blue-mid); text-decoration: none; }
+        .history-link:hover { text-decoration: underline; }
+        .chip.iced { background: #e6f6fd; flex-direction: column; align-items: flex-start; gap: 1px; border-radius: 12px; }
+        .lake-card { scroll-margin-top: 12px; }
+        /* PARAMETERE */
+        .param-wrap { overflow-x: auto; margin: 6px 0 14px; }
+        .param-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+        .param-table th, .param-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+        .param-table thead th { background: var(--bg); color: var(--blue-dark); font-weight: 600; border-bottom: 2px solid var(--border); font-size: 0.76rem; line-height: 1.25; }
+        .param-table tbody th { text-align: left; font-weight: 600; color: var(--blue-dark); white-space: nowrap; }
+        .param-table thead th:first-child { text-align: left; }
+        .param-table .wide { text-align: left; min-width: 150px; }
+        .param-table td { color: var(--text); font-variant-numeric: tabular-nums; }
+        .param-table td.diff { font-weight: 600; color: var(--blue-mid); }
+        .param-table tr.anchor { background: rgba(30,143,192,0.08); }
+        .param-table sup { color: var(--muted); font-weight: 400; }
+        .param-text p { font-size: 0.86rem; line-height: 1.5; margin-bottom: 10px; }
+        .param-text p:last-child { margin-bottom: 0; }
+        .param-text strong { color: var(--blue-dark); }
+        .param-text code { font-size: 0.82rem; background: rgba(255,255,255,0.7); padding: 1px 4px; border-radius: 4px; }
+        /* FOOTER */
+        .footer {
+            text-align: center; padding: 20px; font-size: 0.78rem;
+            color: var(--muted); border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 520px) {
+            .hero { height: 220px; }
+            .hero-text h1 { font-size: 1.9rem; }
+            .card { padding: 16px 14px; }
+        }
+        </style>
+</head>
+<body>
+
+<div class="hero">
+    <img id="heroImg" src="sognsvann.jpg" alt="Sognsvann om høst og vinter" onerror="this.style.display='none'">
+    <div class="hero-overlay">
+        <div class="hero-text">
+            <h1>Nordmarka</h1>
+            <p>Temperaturer i vann og tjern kommende uke</p>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+
+    <p class="status-line" id="forecastStatus">Henter værmelding…</p>
+    <nav class="lake-nav" id="lakeNav" aria-label="Vannene i dag"></nav>
+
+    <div id="lakes"></div>
+
+    <div class="refresh-row">
+        <button class="btn btn-refresh" id="refreshBtn" onclick="refreshForecast()">Oppdater værmelding</button>
+        <span class="refresh-status" id="refreshStatus"></span>
+    </div>
+
+    <section class="card">
+        <h2>Forskjeller mellom modellene</h2>
+        <p class="subtitle">Alle vannene bruker samme energibalanse- og ismodell. Uthevede verdier avviker fra Sognsvann. * = omtrentlige koordinater.</p>
+        <div class="param-wrap"><table class="param-table" id="paramTable"></table></div>
+        <div class="param-text">
+            <p><strong>Kalibrering.</strong> Sognsvann er kalibrert mot isdatoer fra 1985 til 2025, og de fleste parameterne i modellen er felles for alle vannene. Fire parametere varierer fra vann til vann: blandingsdybde, vindfaktor, vindgrense for islegging og dT. Svartkulp, Store Åklungen og Bjørnsjøen har fått egne verdier for disse, kalibrert mot isleggingsdatoer fra Regobs og døgnverdier fra Blindern (kolonnen «Kalibrert mot»). Med så få sesonger er disse verdiene usikre. De øvrige vannene får verdiene fra arealreglene under, med Sognsvann som fast punkt. Et vann på samme størrelse som Sognsvann får derfor nøyaktig Sognsvanns verdier.</p>
+            <p><strong>Blandingsdybde</strong> er hvor tykt vannlag som skifter temperatur med været, altså varmekapasiteten. Store og dype vann som Maridalsvannet og Bjørnsjøen er trege: de kjøles saktere om høsten og varmes saktere om våren. Små tjern følger lufttemperaturen raskt. Arealregel: 1,51 m × (areal / 0,33 km²)<sup>0,4</sup>, mellom 1 og 4 m.</p>
+            <p><strong>Vindfaktor</strong> sier hvor mye av vinden i Yr-meldingen som når vannflaten. Små tjern ligger i le av skogen, mens store vann er åpne. Vinden påvirker blandingen, varmeutvekslingen med luften og hvor raskt isen brytes opp. Arealregel: 1 + 0,28 × log<sub>10</sub>(areal / 0,33 km²), mellom 0,5 og 1,3.</p>
+            <p><strong>Vindgrense for islegging</strong> er hvor stille det må være ved vannflaten før isen legger seg. På store vann er den lavere, fordi bølgene bryter opp tynn is. Arealregel: 4,3 m/s − 0,75 × log<sub>10</sub>(areal / 0,33 km²) for vann større enn Sognsvann. «Tilsvarer i Yr» tar også med vindfaktoren.</p>
+            <p><strong>dT fra Blindern</strong> er forskjellen mellom lufttemperaturen ved vannet og på Blindern. Den brukes bare i referanseåret, som er beregnet fra Blindern-målinger. For vann uten egen kalibrering er Sognsvanns verdi flyttet til vannets høyde med 0,65 °C per 100 m. Kalibrerte vann har sin egen verdi, som også fanger opp lokalklima som kuldegroper. Prognosene bruker Yr direkte for hvert vann, og Yr har allerede justert for høyden.</p>
+            <p><strong>Vårsirkulasjon.</strong> Når isen går, har hele vannmassen omtrent samme temperatur, mellom 0 og 4 °C. Varmen fra luft og sol blandes da ned i hele vannet, ikke bare i det øverste laget, til vannet har nådd 4 °C. Modellen regner med at de øverste 4 m sirkulerer i denne perioden, slik at vanntemperaturen stiger langsomt de første ukene etter isløsning. Deretter tar det vanlige blandingslaget over. Om sommeren kan overflatevannet være varmere enn døgnmiddelet for lufta, fordi sola varmer vannet og lufta er kald om natta.</p>
+            <p><strong>Målinger</strong> legges i <code>vanntemp_nordmarka.csv</code> i Nordmarka-repoet, med én kolonne per vann. Tomme celler betyr ingen måling, og 0 betyr islagt. En temperaturmåling fra de siste 10 dagene blir startpunktet for prognosen. En måling som sier islagt gjelder i inntil 45 dager, siden isen ikke forsvinner av seg selv. Modellen regner deretter videre med Yr-varselet og kan smelte isen hvis det blir mildt. Uten nyere målinger starter prognosen fra modellert tilstand samme dato i referanseåret.</p>
+        </div>
+    </section>
+
+</div>
+
+<footer class="footer">
+    Nordmarka versjon 0.3 &middot; Værdata: Meteorologisk institutt / Yr.no &middot; Referanseår: Blindern 2025–26 (seklima, CC BY 4.0)<br>
+    Temperatur- og ismodell basert på energibalanse, kalibrert for Sognsvann, Svartkulp, Store Åklungen og Bjørnsjøen. Maridalsvannet er drikkevannskilde, og bading er ikke tillatt der.
+</footer>
+
+<script>
+// ── IS- OG TEMPERATURMODELL (samme fysikk som «Sognsvann is», notebook v8) ──
+// Vann: blandingslag som følger en effektiv lufttemperatur (sol, fordampning, vind).
+// Is: islegging i kaldt og stille vær, isvekst og smelting fra overflatens
+// energibalanse (sol, langbølget stråling, snøisolasjon), sørpe som fryser igjen,
+// overvann som blir snø-is, og isgang når isen er råtten og tynn nok.
+const KONST = (() => {
+    const L = 334000, RHO_I = 917, K_IS = 2.2;
+    return {
+        RHO_CP: 998 * 4182, ALB_SNO: 0.80, ALB_IS: 0.40, K_IS,
+        CM_IS_PER_WM2: 86400 / (RHO_I * L) * 100,
+        MM_SNO_PER_WM2: 86400 / L,
+        K_VEKST: K_IS * 86400 / (RHO_I * L) * 1e4,
+        BAEREEVNE: (1000 - RHO_I) / 1000 * 10,
+        SNO_TIL_SNOIS: 1 / 3,
+        CM_IS_PER_MM_VANN: 0.1 / 0.917,
+        SIGMA: 5.67e-8,
+        RAATE_ANDEL: 0.5, H_BRUDD_MAKS: 5.0, LAT: 59.97,
+    };
+})();
+
+// vind_faktor: hvor mye av vinden i værmeldingen som når vannflaten (1 = som Sognsvann)
+// var_dybde: hvor dypt vannet sirkulerer om våren etter isløsning, før det når 4 °C (m)
+const FASTE = { alpha_s: 15.0, evap_koeff: 0.3, sno_temp_terskel: 1.0, h0: 2.0, vind_faktor: 1.0, var_dybde: 4.0 };
+
+// Kalibrert for Sognsvann (treffer godt på isdatoer 1985–2025)
+const SOGNSVANN_PARAM = {
+    mix_depth: 1.509, solar_frac: 0.187, vind_mix_koeff: 0.365, vind_is_terskel: 4.301,
+    is_terskel: -0.103, dT: -1.035, ha0: 5.858, ha_vind: 1.877, sno_r: 2.941,
+    sol_eff: 0.966, h_isgang: 3.411, isgang_vind: 0.680,
+};
+
+
+function klarvaer(doy, lat = KONST.LAT) {
+    const phi = lat * Math.PI / 180;
+    const dr = 1 + 0.033 * Math.cos(2 * Math.PI * doy / 365);
+    const decl = 0.409 * Math.sin(2 * Math.PI * doy / 365 - 1.39);
+    const ws = Math.acos(Math.min(1, Math.max(-1, -Math.tan(phi) * Math.tan(decl))));
+    const Q0 = 1361 / Math.PI * dr * (ws * Math.sin(phi) * Math.sin(decl) + Math.cos(phi) * Math.cos(decl) * Math.sin(ws));
+    return 0.75 * Q0;
+}
+const skyfaktor = o => 1 - 0.75 * Math.pow(Math.min(8, Math.max(0, o)) / 8, 3.4);
+function langbolge(tl, oktas) {
+    const ea = 0.8 * 6.11 * Math.exp(17.27 * tl / (tl + 237.3));
+    const epsKlar = 1.24 * Math.pow(ea / (tl + 273.15), 1 / 7);
+    const n2 = Math.pow(Math.min(8, Math.max(0, oktas)) / 8, 2);
+    const eps = Math.min(epsKlar * (1 - n2) + 0.952 * n2, 1.0);
+    return KONST.SIGMA * (eps * Math.pow(tl + 273.15, 4) - Math.pow(273.15, 4));
+}
+function dagIAar(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+// rows:  [{ date, temp (°C, døgnmiddel), cloud (oktas), wind (m/s), windMax (m/s), precip (mm) }]
+// start: { Tw, h (cm is), sno (mm), hmaks, varSirk }
+// opts:  { dT, param } – dT: temperaturjustering. Standard er kalibrert dT for Blindern-data;
+//        Yr-prognosen gjelder vannet direkte og kjøres med dT = 0. param: parametersett.
+// Returnerer per dag: { date, water, ice_cm, snow, Tw, hmaks, is_buffer }
+function runIceModel(rows, start, opts = {}) {
+    const P = { ...FASTE, k_vekst: KONST.K_VEKST, ...(opts.param || SOGNSVANN_PARAM) };
+    const K = KONST;
+    const dT = opts.dT ?? P.dT;
+    const tau = K.RHO_CP * P.mix_depth / P.alpha_s / 86400;
+    // Vårsirkulasjon: etter isløsning blander hele vannmassen seg til den når 4 °C,
+    // så varmen fra luft og sol fordeles på mye mer vann enn blandingslaget om sommeren.
+    const tauVar = K.RHO_CP * Math.max(P.var_dybde, P.mix_depth) / P.alpha_s / 86400;
+    let Tw = start.Tw ?? 10, h = start.h || 0, sno = start.sno || 0;
+    let varSirk = !!start.varSirk;
+    let hmaks = Math.max(start.hmaks || 0, h), snois = 0, vann = 0;
+    if (h > 0) Tw = 0;
+
+    return rows.map(row => {
+        const tl = row.temp + dT;
+        const v  = (row.wind ?? 2.5) * P.vind_faktor;
+        const vm = (row.windMax ?? row.wind ?? 2.5) * P.vind_faktor;
+        const ned = row.precip ?? 0, sky = row.cloud ?? 5;
+        const sol = klarvaer(dagIAar(row.date)) * skyfaktor(sky);
+
+        // vann
+        const paIs = h > 0;
+        const Teff = tl + sol * 0.95 * P.solar_frac / P.alpha_s - P.evap_koeff * Math.max(0, Tw - tl) / P.alpha_s;
+        const rv = Math.min(1, (1 + 0.1 * v) / tau), rk = Math.min(1, 1 / (tau * (1 + P.vind_mix_koeff * v)));
+        if (!paIs && varSirk && Tw >= 4) varSirk = false;            // vårsirkulasjonen er over
+        // Bare oppvarmingen fordeles på hele vannmassen; avkjøling (og ny islegging) som før.
+        const r = varSirk && Teff > Tw ? Math.min(1, 1 / (tauVar * (1 + P.vind_mix_koeff * v))) : (Tw > 4 ? rv : rk);
+        Tw = paIs ? 0 : Math.max(0, Tw + r * (Teff - Tw));
+
+        // islegging
+        const snofall = tl < P.sno_temp_terskel ? ned : 0;
+        const regn = paIs && tl >= P.sno_temp_terskel ? ned : 0;
+        sno = paIs ? sno + snofall : 0;
+        if (!paIs && Tw <= 0.2 && v < P.vind_is_terskel && tl < P.is_terskel) {
+            h = P.h0; hmaks = P.h0; snois = 0; vann = 0;
+        }
+        const har = h > 0;
+
+        // overflate-energibalanse
+        const ha = P.ha0 + P.ha_vind * v;
+        const dekket = sno > 0.5;
+        const L = langbolge(tl, sky);
+        const Tsa = tl + (sol * (1 - (dekket ? K.ALB_SNO : K.ALB_IS)) * P.sol_eff + L) / ha;
+        const TsaIs = tl + (sol * (1 - K.ALB_IS) * P.sol_eff + L) / ha;
+
+        const heq = Math.max(h + P.sno_r * sno + 100 * K.K_IS / ha, 1);
+        if (har) h += P.k_vekst * Math.max(0, -Tsa) / heq;
+
+        const snoPot = ha * Math.max(0, Tsa) * K.MM_SNO_PER_WM2;
+        const snoSmelt = Math.min(sno, snoPot);
+        const rest = dekket ? (snoPot > 0 ? 1 - snoSmelt / Math.max(snoPot, 1e-9) : 0) : 1;
+        let isSmelt = har ? rest * ha * Math.max(0, TsaIs) * K.CM_IS_PER_WM2 : 0;
+        if (dekket && snoPot <= 0) isSmelt = 0;
+        sno = har ? sno - snoSmelt : 0;
+        if (har) h -= isSmelt;
+
+        // sørpe og gjenfrysing
+        vann = har ? vann + snoSmelt + regn : 0;
+        if (isSmelt > 0) vann = 0;
+        const gjen = har ? Math.min(vann, ha * Math.max(0, -Tsa) * K.MM_SNO_PER_WM2) : 0;
+        vann -= gjen;
+        h += gjen * K.CM_IS_PER_MM_VANN;
+        snois += gjen * K.CM_IS_PER_MM_VANN;
+
+        // overvann → snø-is
+        const over = Math.max(0, sno - K.BAEREEVNE * h);
+        if (har && over > 0 && Tsa < 0 && h > 0) {
+            const dh = over * K.SNO_TIL_SNOIS;
+            h += dh; snois += dh; sno -= over;
+        }
+
+        // isgang
+        hmaks = Math.max(hmaks, h);
+        const grense = Math.min(P.h_isgang + P.isgang_vind * vm, K.H_BRUDD_MAKS);
+        if ((har && isSmelt > 0 && h <= K.RAATE_ANDEL * hmaks && h <= grense) || h <= 0) h = 0;
+        if (har && h <= 0) varSirk = true;                             // isen gikk i dag
+        if (h <= 0) { sno = 0; vann = 0; hmaks = 0; }
+        if (h > 0) Tw = 0;
+
+        return { date: row.date, water: Tw, ice_cm: h, snow: sno, Tw, hmaks, varSirk, is_buffer: h };
+    });
+}
+
+
+// ── FAKTISKE BLINDERN-DATA 2025–2026 ───────────────────────────────────────
+// Kilde: MET/seklima.met.no, stasjon SN18700 (v2025.csv, gyldig per 19.11.2026, CC BY 4.0)
+// Per dag: [middeltemperatur °C, skydekke oktas, middelvind m/s, nedbør mm, høyeste middelvind m/s]
+// Manglende dager er fylt inn på samme måte som i «Sognsvann is» (fyllHull).
+const BLINDERN_DAILY = {
+  "2025-08-01": [20,7.3,1.4,1,3.6],
+  "2025-08-02": [18.3,7.3,2.3,0.8,4.8],
+  "2025-08-03": [18.2,5.7,2,10.1,4.8],
+  "2025-08-04": [17.1,7.3,3.4,0.5,7.6],
+  "2025-08-05": [15.5,7.7,5.7,3.2,9.1],
+  "2025-08-06": [16.7,5.3,4.1,0.1,7.5],
+  "2025-08-07": [15.9,6.7,3.4,0,6.6],
+  "2025-08-08": [17.5,6,3.7,0,7.2],
+  "2025-08-09": [15.5,7.3,3.1,0.1,7.1],
+  "2025-08-10": [16.1,4.7,2.7,2.5,6.2],
+  "2025-08-11": [15.7,5.7,2.8,0.1,5.6],
+  "2025-08-12": [16.3,3.7,2,0,5.9],
+  "2025-08-13": [18.8,4,1.8,1.9,4],
+  "2025-08-14": [19.6,6.7,1.8,0.2,4.5],
+  "2025-08-15": [18.7,5.3,3,1.1,6.8],
+  "2025-08-16": [16.8,2,2.4,0,6],
+  "2025-08-17": [18.6,1,2.3,0,6.1],
+  "2025-08-18": [19.7,1.3,2.2,0,4.4],
+  "2025-08-19": [16.5,1.7,5,0,8.8],
+  "2025-08-20": [13.6,4.3,2.5,0,6.9],
+  "2025-08-21": [13.7,6,3.4,0,6.2],
+  "2025-08-22": [12.6,6.3,3.3,0,6.9],
+  "2025-08-23": [14,3.3,3.9,1.2,6.9],
+  "2025-08-24": [15.2,2.7,2.7,0,6.6],
+  "2025-08-25": [14.1,1.3,2.5,0,6.1],
+  "2025-08-26": [15,3.3,2.2,0,4.1],
+  "2025-08-27": [14.4,8,1.4,0,3.4],
+  "2025-08-28": [15.1,7.3,2.5,5,3.8],
+  "2025-08-29": [14.7,8,3.2,0.2,5.6],
+  "2025-08-30": [16.4,7.3,1.6,13.5,4.3],
+  "2025-08-31": [16.9,7,2,11.7,4.2],
+  "2025-09-01": [17.2,7.7,2.5,6.8,3.9],
+  "2025-09-02": [16.7,6.7,1.6,6.5,5.1],
+  "2025-09-03": [16.8,6.7,2.9,1.5,5.3],
+  "2025-09-04": [17.6,6.3,4.7,8.4,7.3],
+  "2025-09-05": [16.1,8,1.3,0.1,4.1],
+  "2025-09-06": [16.5,4.7,1.5,9.4,2.8],
+  "2025-09-07": [14.2,6.3,1.4,0,3.2],
+  "2025-09-08": [15.8,4,1.9,0.1,4.1],
+  "2025-09-09": [17.6,7.3,2.2,0.3,4],
+  "2025-09-10": [18,6.7,3.7,0.7,6.4],
+  "2025-09-11": [16,7.7,2.9,0,6.3],
+  "2025-09-12": [13.4,7,3.1,17.5,6.5],
+  "2025-09-13": [12,7.3,1.6,5.2,6.3],
+  "2025-09-14": [12.9,8,2.3,14.1,4.8],
+  "2025-09-15": [12.3,7,2.4,2.8,6.2],
+  "2025-09-16": [13.2,5.7,1.5,20.3,3.8],
+  "2025-09-17": [14,3.3,1.7,0.3,4.7],
+  "2025-09-18": [12.4,7,1.6,0,3.8],
+  "2025-09-19": [13.8,5,2.3,2.5,4.3],
+  "2025-09-20": [13.7,7.7,1.2,2,5.6],
+  "2025-09-21": [12,7,1.9,9.9,6.4],
+  "2025-09-22": [9.7,4.3,2.9,1.4,6.8],
+  "2025-09-23": [8.3,2.3,1.5,0,4.2],
+  "2025-09-24": [9.1,2,1.6,0,2.7],
+  "2025-09-25": [9.2,1.7,1.6,0,3],
+  "2025-09-26": [9.6,3.3,1.9,0,3],
+  "2025-09-27": [11.6,1,2.5,0,4.1],
+  "2025-09-28": [11.8,6.3,2.5,0,4.1],
+  "2025-09-29": [12,7.3,1.9,0.7,4.4],
+  "2025-09-30": [10.1,6.7,1.7,0.2,3.4],
+  "2025-10-01": [8.5,7.3,1.7,0,3.8],
+  "2025-10-02": [10.4,7.7,2.8,1.3,6.4],
+  "2025-10-03": [10.7,7,4.5,0,8.3],
+  "2025-10-04": [7.9,8,4.7,10.9,8.5],
+  "2025-10-05": [10.3,7.3,2.8,25.6,4.5],
+  "2025-10-06": [9.8,6.3,1.5,1.8,4.8],
+  "2025-10-07": [11.7,8,1.4,0.9,2.9],
+  "2025-10-08": [10.5,6.3,1.6,7.2,4.2],
+  "2025-10-09": [7.9,5,2.1,0,5.9],
+  "2025-10-10": [9.8,6,2.2,0,5.8],
+  "2025-10-11": [13.5,5,3.2,0,6.3],
+  "2025-10-12": [10.3,4,2.1,0,8],
+  "2025-10-13": [7.6,7,0.8,0,3.2],
+  "2025-10-14": [10.4,4.7,1.1,0.1,2.4],
+  "2025-10-15": [8,0.7,1.3,0,4.2],
+  "2025-10-16": [7.3,5.7,2.3,0,5.4],
+  "2025-10-17": [4,2.7,2.6,0.5,5.9],
+  "2025-10-18": [2,2.7,1.5,0,2.9],
+  "2025-10-19": [1.9,2.3,1.4,0,3.1],
+  "2025-10-20": [5.1,7.7,2.4,0,3.9],
+  "2025-10-21": [7.3,8,2.9,5.2,4.4],
+  "2025-10-22": [10.4,8,1.7,25.3,4.8],
+  "2025-10-23": [10.5,7.3,2.6,5.6,4.3],
+  "2025-10-24": [10.1,8,4.7,5,7],
+  "2025-10-25": [9.5,7.3,2.6,14.3,4.7],
+  "2025-10-26": [7.2,7,2.3,0,4.7],
+  "2025-10-27": [6.3,7.7,1.4,2.1,3.7],
+  "2025-10-28": [3.6,5.3,1,0,2.6],
+  "2025-10-29": [4.6,6.7,1.6,1.6,3.4],
+  "2025-10-30": [4.6,5,3.3,0.7,6.1],
+  "2025-10-31": [1.9,5,1.5,0,3.5],
+  "2025-11-01": [6,8,3.4,0,4.8],
+  "2025-11-02": [7.9,7.7,1.6,19.5,5.5],
+  "2025-11-03": [7.4,7.7,2,1,3.8],
+  "2025-11-04": [11.3,7.7,3.3,7.9,7.5],
+  "2025-11-05": [11.7,7.7,2.7,0.1,4.7],
+  "2025-11-06": [11.3,8,1.9,6.8,4.2],
+  "2025-11-07": [10.1,8,1.3,4.1,3.2],
+  "2025-11-08": [7.9,8,1.2,0,2.2],
+  "2025-11-09": [5,8,1.5,0,3.3],
+  "2025-11-10": [5.1,7.7,1.3,0,2.6],
+  "2025-11-11": [6.7,8,1.7,0.2,3.8],
+  "2025-11-12": [9.9,6.3,4.4,5.8,7.5],
+  "2025-11-13": [4.7,6.3,3.1,2.9,9.4],
+  "2025-11-14": [-0.6,0.7,1.2,0,3.2],
+  "2025-11-15": [-1.5,4,1.3,0,4.1],
+  "2025-11-16": [-0.4,4,1.8,0,3.1],
+  "2025-11-17": [-0.3,6.7,1.7,0,6.2],
+  "2025-11-18": [-0.9,5,1.3,0,3.3],
+  "2025-11-19": [-2.4,2.7,2,0,4.9],
+  "2025-11-20": [-3.8,0.3,3.3,0,6.2],
+  "2025-11-21": [-4.3,5.3,0.8,0,5.4],
+  "2025-11-22": [1.2,7.3,1.6,0,3.1],
+  "2025-11-23": [4.1,8,1.6,5.2,4],
+  "2025-11-24": [1,7.3,1.6,7.3,4.5],
+  "2025-11-25": [-0.8,5.7,1.6,0,3.3],
+  "2025-11-26": [-1.6,7.7,1.5,0,3.4],
+  "2025-11-27": [4.7,8,2.8,2.4,6.6],
+  "2025-11-28": [8.2,5.3,4.9,15.5,8.4],
+  "2025-11-29": [4.4,2.7,3.9,0.8,8],
+  "2025-11-30": [1.8,8,4.3,1.2,8.3],
+  "2025-12-01": [2.8,7.7,2.1,19,4.5],
+  "2025-12-02": [6.1,8,4.3,6.3,6.7],
+  "2025-12-03": [5.5,8,1.2,1.2,5.6],
+  "2025-12-04": [4.3,8,1.6,8.6,2.7],
+  "2025-12-05": [3.2,8,3.2,7.2,5.1],
+  "2025-12-06": [3.1,8,4.3,0.4,6.7],
+  "2025-12-07": [3.6,8,2.8,0.9,4.4],
+  "2025-12-08": [5,7.7,3.5,8.3,7.6],
+  "2025-12-09": [1.4,7.7,1.3,6.3,2.6],
+  "2025-12-10": [3.6,6.3,2.4,7.1,5.8],
+  "2025-12-11": [4.9,7,1.4,0.2,3.5],
+  "2025-12-12": [4,6.7,2.6,0,4.5],
+  "2025-12-13": [4.5,8,1.8,1.6,3.8],
+  "2025-12-14": [6.4,7,2,6.9,4.7],
+  "2025-12-15": [8.5,8,4,0.1,5.8],
+  "2025-12-16": [8.1,7.7,4.4,2.4,6.6],
+  "2025-12-17": [3.6,6.7,1.6,15.2,5.9],
+  "2025-12-18": [6.5,6,3.9,0,7.2],
+  "2025-12-19": [7.5,6.3,4.2,8,7.5],
+  "2025-12-20": [3.8,2.7,2,0.4,5.9],
+  "2025-12-21": [-1,1.7,1.1,0,4.5],
+  "2025-12-22": [-2.4,3.3,1.3,0,3.1],
+  "2025-12-23": [-1.1,8,2.2,0,5],
+  "2025-12-24": [-5.2,1.3,1.3,0,2.7],
+  "2025-12-25": [-3.6,6.7,0.7,0,2],
+  "2025-12-26": [-1.3,3,0.7,0,2.4],
+  "2025-12-27": [1.7,2,2.6,0,7.8],
+  "2025-12-28": [-2.8,4.7,1.4,0,4.6],
+  "2025-12-29": [-1.2,1,3.6,0,7],
+  "2025-12-30": [-1.5,3,2.3,0,6.9],
+  "2025-12-31": [-3.4,4.7,1,0,3.2],
+  "2026-01-01": [-1.1,5.7,2.9,0,5.1],
+  "2026-01-02": [-5.5,7.7,8.8,3.2,12.7],
+  "2026-01-03": [-7.3,7.3,7,1.1,9.4],
+  "2026-01-04": [-6.7,8,5.6,0.7,9],
+  "2026-01-05": [-7.4,6.3,3.8,0.9,6.8],
+  "2026-01-06": [-8.6,5,2.5,1.3,4.4],
+  "2026-01-07": [-8.8,5.7,1.9,1.1,5.4],
+  "2026-01-08": [-9.4,2.7,1.9,3,5.8],
+  "2026-01-09": [-4.4,8,3,1.1,4.8],
+  "2026-01-10": [-9.2,0.7,2.1,0,4.3],
+  "2026-01-11": [-14.5,3.3,1.2,0,4.1],
+  "2026-01-12": [-7.9,7.7,2.2,0,4.5],
+  "2026-01-13": [-3.4,8,4,1.4,5.2],
+  "2026-01-14": [-1.1,5.7,2.4,11.1,5.6],
+  "2026-01-15": [-1.7,7.7,1.8,2.8,3.7],
+  "2026-01-16": [2.6,8,2.9,9,3.8],
+  "2026-01-17": [1.8,8,1.9,11.7,4.4],
+  "2026-01-18": [1.6,8,2.2,0,4.6],
+  "2026-01-19": [0.3,8,1.2,0.5,3.1],
+  "2026-01-20": [-2.1,8,2.6,0.2,3.2],
+  "2026-01-21": [-1.8,8,3.6,0,5.4],
+  "2026-01-22": [-2,7.7,4.3,0.5,6.4],
+  "2026-01-23": [-4.5,8,5,0.1,7.5],
+  "2026-01-24": [-4.4,8,3.7,0.6,6],
+  "2026-01-25": [-4.8,7.7,2.8,0.2,5.3],
+  "2026-01-26": [-7.6,1.3,2.4,0,5.9],
+  "2026-01-27": [-7,8,2.9,0,5.2],
+  "2026-01-28": [-7.1,8,3.8,0.3,7.1],
+  "2026-01-29": [-8.4,6,3.9,0,7.7],
+  "2026-01-30": [-6.2,8,4.8,0.1,6.8],
+  "2026-01-31": [-5.4,6,3.6,0,5],
+  "2026-02-01": [-6,7.7,3.2,0,4.7],
+  "2026-02-02": [-6.8,7.7,2.7,0.1,4.5],
+  "2026-02-03": [-6.4,8,3.1,0,4.4],
+  "2026-02-04": [-6.7,6.3,5.2,0.1,7.7],
+  "2026-02-05": [-8.5,7,4.1,0.2,5.7],
+  "2026-02-06": [-7.9,6.7,5.9,0,9.2],
+  "2026-02-07": [-4.7,7.7,4.1,1.2,8.3],
+  "2026-02-08": [-7.8,8,2.6,0.1,8.1],
+  "2026-02-09": [-6.6,8,1.3,0,4.3],
+  "2026-02-10": [-9.1,7,1.8,0,4],
+  "2026-02-11": [-4.3,7,2.6,0,5.7],
+  "2026-02-12": [-6.7,7,2.8,0,5.3],
+  "2026-02-13": [-6.9,7,2.1,0.2,4.1],
+  "2026-02-14": [-10,1,1.9,0.1,3.6],
+  "2026-02-15": [-7.3,8,2.4,0,5.2],
+  "2026-02-16": [-4.7,8,2.4,1,5.8],
+  "2026-02-17": [-5.7,7.3,1.6,0,3.5],
+  "2026-02-18": [-7.8,4.7,1.5,0,2.7],
+  "2026-02-19": [-9.1,4,1.3,0.8,3.7],
+  "2026-02-20": [-3.4,7.7,3,0,7],
+  "2026-02-21": [-0.6,5.7,2,9.6,5],
+  "2026-02-22": [-4.1,6.3,1.6,0.1,3.8],
+  "2026-02-23": [-1.4,8,1.3,4.6,3.3],
+  "2026-02-24": [-1.7,3,2.1,1.1,5.1],
+  "2026-02-25": [-1.4,8,2.1,1.7,3.5],
+  "2026-02-26": [1.6,8,2.1,3.3,4.8],
+  "2026-02-27": [2.3,8,1.5,6.6,5.2],
+  "2026-02-28": [0.6,7.7,1.7,0.2,4.8],
+  "2026-03-01": [2.1,7.3,1.9,3.6,6.1],
+  "2026-03-02": [1.3,8,1.3,0,3.3],
+  "2026-03-03": [4.6,3.3,3.5,2.5,6.6],
+  "2026-03-04": [3,4.3,1.4,0,7.1],
+  "2026-03-05": [1.6,2.3,1.2,0,3.2],
+  "2026-03-06": [0.2,6.3,1.3,0,3],
+  "2026-03-07": [3.8,8,1.4,1.8,3.6],
+  "2026-03-08": [3.9,8,1.8,0,3.5],
+  "2026-03-09": [0.8,8,1.4,0.9,3.3],
+  "2026-03-10": [0.4,8,1.4,0,4],
+  "2026-03-11": [2.9,8,3,0.1,4.5],
+  "2026-03-12": [3.3,7.7,5.2,1.5,8.4],
+  "2026-03-13": [4.5,7,5.7,3.6,10.4],
+  "2026-03-14": [3.2,8,2.4,5.7,6.5],
+  "2026-03-15": [2.7,8,3.2,0.1,6.2],
+  "2026-03-16": [3,8,3.8,0.7,7.9],
+  "2026-03-17": [2.6,8,3,5.7,5.6],
+  "2026-03-18": [5.3,8,3.7,0.2,6.1],
+  "2026-03-19": [5.2,4,1.3,0.2,3.2],
+  "2026-03-20": [5.7,5,1.7,0,5],
+  "2026-03-21": [3.2,5.7,2.1,0,3.7],
+  "2026-03-22": [3.7,7,4.3,0.1,7.7],
+  "2026-03-23": [5,4.3,2.5,0.1,7.3],
+  "2026-03-24": [5.1,7.7,4.4,0,6.6],
+  "2026-03-25": [4.6,6.7,2.4,7.4,4.8],
+  "2026-03-26": [7.2,3.3,3.1,4,6.3],
+  "2026-03-27": [3.4,5.3,2.8,0.1,6.9],
+  "2026-03-28": [4.3,5.7,1.8,5.8,5.5],
+  "2026-03-29": [3,7.3,3.2,0,7.7],
+  "2026-03-30": [3.2,7,2,8.3,6.8],
+  "2026-03-31": [6.5,2,2.2,1.1,6.8],
+  "2026-04-01": [7.3,4,2.2,0,6.7],
+  "2026-04-02": [3.6,8,5.2,0,9.9],
+  "2026-04-03": [2.1,7.7,3.4,11.2,8.3],
+  "2026-04-04": [4.7,3.3,3.4,9.1,8.3],
+  "2026-04-05": [4,7.7,3.6,0.6,8.7],
+  "2026-04-06": [7.8,3.7,4.1,5.2,8.5],
+  "2026-04-07": [6.8,1.7,2.4,0,6],
+  "2026-04-08": [7.5,4.3,2,0,5.4],
+  "2026-04-09": [8,7,2.1,0,5.1],
+  "2026-04-10": [4.9,5.7,2.7,0.1,5.6],
+  "2026-04-11": [6.5,3.3,3.1,0,5.2],
+  "2026-04-12": [4.9,7.7,2.5,0,4.5],
+  "2026-04-13": [7.5,7.7,3.1,0.6,5.1],
+  "2026-04-14": [8.2,8,4.3,0,7.7],
+  "2026-04-15": [8.3,6.7,3.1,0.5,5.5],
+  "2026-04-16": [9.9,3.7,2.4,0,4.8],
+  "2026-04-17": [10.3,5.3,1.9,0,4.3],
+  "2026-04-18": [9.7,7.7,1.7,0,4.1],
+  "2026-04-19": [6.9,7.7,3.2,5.7,6.6],
+  "2026-04-20": [9,2,3.1,16.1,3.9],
+  "2026-04-21": [11.7,0.3,2.5,0,5.7],
+  "2026-04-22": [11.3,6.7,2.2,0,4.6],
+  "2026-04-23": [12.5,3,3.1,0,8.2],
+  "2026-04-24": [12.7,3.7,2.5,0,6.9],
+  "2026-04-25": [6.8,3.7,4.9,0.3,11.4],
+  "2026-04-26": [6.6,4,3,0.5,8.4],
+  "2026-04-27": [7.4,5.3,2.9,0,5.1],
+  "2026-04-28": [9.2,5,1.9,0,6],
+  "2026-04-29": [11,5.3,2.1,0,4.8],
+  "2026-04-30": [12.8,1.7,2,0,4.3],
+  "2026-05-01": [12.3,3.7,2,0.3,5],
+  "2026-05-02": [11.1,5.3,2.2,0,4.9],
+  "2026-05-03": [9.8,6.3,3.8,0.6,7.4],
+  "2026-05-04": [10.5,5,4.2,0,9.2],
+  "2026-05-05": [6.8,2,3.2,0.3,8.3],
+  "2026-05-06": [7.1,2,2.3,0,5.1],
+  "2026-05-07": [8.8,2,2.2,0,4.3],
+  "2026-05-08": [10.1,5.3,2.9,0,7.1],
+  "2026-05-09": [10.3,7,2.5,0,6.1],
+  "2026-05-10": [7.5,6,1.9,1.8,5.3],
+  "2026-05-11": [6.9,5.7,4.3,0.8,5.5],
+  "2026-05-12": [9.8,4.7,2.1,5.1,7.7],
+  "2026-05-13": [10,7.7,3.7,0,6.2],
+  "2026-05-14": [5.7,8,2.9,6.7,6.2],
+  "2026-05-15": [7.8,7,2.8,3.4,5.9],
+  "2026-05-16": [8.2,7.7,2.6,6.1,5.5],
+  "2026-05-17": [9.9,5.7,3,11.2,6.9],
+  "2026-05-18": [12.3,6.7,1.9,0.2,5],
+  "2026-05-19": [14.6,4.7,2.1,0,3.7],
+  "2026-05-20": [14.3,6.7,2.2,0,5.4],
+  "2026-05-21": [13.4,5.7,2.3,7.8,4.1],
+  "2026-05-22": [15.6,3.7,1.9,0.1,5.3],
+  "2026-05-23": [14.5,6,2.7,0,7.1],
+  "2026-05-24": [16.5,6.3,3.9,0.8,7.4],
+  "2026-05-25": [15.9,6.7,3,0,5.8],
+  "2026-05-26": [15.6,3.7,4.9,0.1,9.4],
+  "2026-05-27": [13.9,2.3,3.2,0,7.1],
+  "2026-05-28": [13.5,1.3,3.1,0,6.6],
+  "2026-05-29": [14.6,4.7,2.3,0,6.5],
+  "2026-05-30": [16.8,6,2.4,0,5.5],
+  "2026-05-31": [17.7,4.7,2.6,0,5.7],
+  "2026-06-01": [13.5,8,2.8,1.2,5.4],
+  "2026-06-02": [14.5,7.7,2.6,2.8,5],
+  "2026-06-03": [16.7,7.3,2.8,0.8,6.6],
+  "2026-06-04": [14.6,7.7,3,9.3,6],
+  "2026-06-05": [14.2,7.3,3.4,21,7],
+  "2026-06-06": [15.4,3.7,2.7,5,6],
+  "2026-06-07": [15.6,6,2.5,0.4,5.7],
+  "2026-06-08": [15.2,7.3,3.3,0,6.4],
+  "2026-06-09": [13.4,8,3.5,3.9,6.1],
+  "2026-06-10": [13.2,3.3,4.2,11.3,8.7],
+  "2026-06-11": [13.6,2.3,2.9,1.5,6.2],
+  "2026-06-12": [12.8,6.3,3,0,6.8],
+  "2026-06-13": [12.8,7,2.5,19,4.5],
+  "2026-06-14": [15.5,7.3,4.9,6.2,9.4],
+  "2026-06-15": [14.8,4.7,3.9,0.2,8.8],
+  "2026-06-16": [16.5,4.3,2.8,0,5.1],
+  "2026-06-17": [15.4,6,2.9,0.3,6.4],
+  "2026-06-18": [18.6,4.7,2.6,0.2,4.8],
+  "2026-06-19": [17.7,6.3,3,0.4,6.2],
+  "2026-06-20": [18.9,7.7,2.6,0,6.1],
+  "2026-06-21": [18,1.3,3.6,0,7.1],
+  "2026-06-22": [16.8,3.7,2.1,0,6.5],
+  "2026-06-23": [17,7.3,2,0,5.5],
+  "2026-06-24": [19.7,5.3,2,0.1,5.2],
+  "2026-06-25": [21.6,3.3,2.7,0,5.6],
+  "2026-06-26": [19.7,7.3,2.2,0,4.6],
+  "2026-06-27": [22.2,5.3,2.3,0,5.7],
+  "2026-06-28": [22.7,3.7,2.9,0,6.1],
+  "2026-06-29": [21,3.7,3.7,0,7.1],
+  "2026-06-30": [18.1,3.3,2.7,0,5.8],
+  "2026-07-01": [18.2,5.7,2,0,6.5],
+  "2026-07-02": [14.9,7.7,2.9,2.2,6.1],
+  "2026-07-03": [17.1,6.3,3.2,14.7,7.5],
+  "2026-07-04": [17.6,4,2.5,4.6,7.3],
+  "2026-07-05": [16,4.3,3.3,8.3,7.1],
+  "2026-07-06": [15.6,1.7,3,0,5.7],
+  "2026-07-07": [13.9,6,3.5,0,8.9],
+  "2026-07-08": [18.6,4.3,2.7,0,6.1],
+  "2026-07-09": [20,4.3,1.9,0,3.9],
+  "2026-07-10": [24.4,1.7,2,0,4],
+  "2026-07-11": [21.7,6.7,2.9,0.2,6.2],
+  "2026-07-12": [20,2.7,3.4,8.5,7.4],
+  "2026-07-13": [22.5,2.7,2.1,0,5.8],
+  "2026-07-14": [22.8,4,2,0,4.7],
+  "2026-07-15": [24.9,3.3,1.7,0,3.7],
+  "2026-07-16": [26,2.3,1.9,0,4.5],
+  "2026-07-17": [23.4,4.3,2.4,0,6.5],
+  "2026-07-18": [13.1,8,6.7,11.3,10.7],
+  "2026-07-19": [13.1,6.3,2.7,12.8,7.4],
+  "2026-07-20": [17.3,1,2,0,4.2],
+  "2026-07-21": [18.7,4.7,2.6,0,6.4],
+  "2026-07-22": [18.6,2.3,4.6,0,8],
+  "2026-07-23": [16.8,3,2.7,0,6.4],
+  "2026-07-24": [17.9,7,2.1,0,5],
+  "2026-07-25": [14.9,8,3,0.2,7.7],
+  "2026-07-26": [15.2,5,3,6.7,7.1],
+  "2026-07-27": [16.2,3.3,3.7,0,8],
+  "2026-07-28": [18.1,4.3,2.8,0,6],
+  "2026-07-29": [18.8,6.3,2.7,0.1,5.3],
+  "2026-07-30": [19.2,7,2.3,0,5.9],
+  "2026-07-31": [16.7,3,2.9,5.1,6.6],
+  "2026-08-01": [15.3,2.7,3,0,7.3],
+  "2026-08-02": [15.7,5,3,0,6.2],
+  "2026-08-03": [16.2,3,2.5,0,5.9],
+  "2026-08-04": [16.8,4,2.4,0,4.3],
+  "2026-08-05": [15.3,8,2.3,2.7,5],
+  "2026-08-06": [16.8,6.3,3.5,17.5,6.7],
+  "2026-08-07": [15.6,6.3,2.1,6,5.3],
+  "2026-08-08": [15.8,6.7,2.9,0,6.5]
+};
+
+// Hjelpe-funksjon: hent Blindern-data for dato, med fallback til nabo-dag
+function getBlindernDay(dateStr) {
+    if (BLINDERN_DAILY[dateStr]) return BLINDERN_DAILY[dateStr];
+    // Interpoler fra nærmeste tilgjengelige dager
+    const keys = Object.keys(BLINDERN_DAILY).sort();
+    const before = keys.filter(k => k < dateStr).pop();
+    const after  = keys.find(k => k > dateStr);
+    if (before && after) {
+        const [tb, cb, wb] = BLINDERN_DAILY[before];
+        const [ta, ca, wa] = BLINDERN_DAILY[after];
+        return [(tb+ta)/2, (cb+ca)/2, (wb+wa)/2, 0, (wb+wa)/2];
+    }
+    if (before) return BLINDERN_DAILY[before];
+    if (after)  return BLINDERN_DAILY[after];
+    return [5, 4, 2]; // absolutt fallback
+}
+
+
+// ── DATOHJELPERE (alltid norsk tid, ikke UTC) ─────────────────────────────
+const OSLO_DATE = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo', year: 'numeric', month: '2-digit', day: '2-digit' });
+const OSLO_HOUR = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', hour: '2-digit', hourCycle: 'h23' });
+function osloDateStr(d) { return OSLO_DATE.format(d); }            // → 'YYYY-MM-DD'
+function osloHour(d)    { return parseInt(OSLO_HOUR.format(d), 10); }
+
+function addDays(dateStr, n) {
+    const d = new Date(dateStr + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+}
+function daysBetween(a, b) {
+    return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000);
+}
+function formatNorDate(iso) {                 // 'YYYY-MM-DD' → 'DD.MM.ÅÅÅÅ'
+    const [y, m, d] = iso.split('-');
+    return `${d}.${m}.${y}`;
+}
+function formatTempNo(t) { return Number(t).toFixed(1).replace('.', ','); }
+
+
+// Del én CSV-linje. Felt i anførselstegn ("6,4") deles ikke.
+function splitCSVLine(line, delim) {
+    const out = [];
+    let cur = '', quoted = false;
+    for (const ch of line) {
+        if (ch === '"') quoted = !quoted;
+        else if (ch === delim && !quoted) { out.push(cur); cur = ''; }
+        else cur += ch;
+    }
+    out.push(cur);
+    return out.map(x => x.trim());
+}
+
+// Godtar DD.MM.ÅÅÅÅ, D.M.ÅÅÅÅ, DD/MM/ÅÅÅÅ og ÅÅÅÅ-MM-DD
+function parseCSVDate(str) {
+    str = str.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    const m = str.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/);
+    return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null;
+}
+
+// ── VANNENE ───────────────────────────────────────────────────────────────
+// Rekkefølge: omtrent fra vest til øst. areal i km², moh. = høyde over havet. «omtrent: true» betyr at koordinatene er anslått.
+// Yr-prognosen hentes for hvert vanns koordinater og høyde.
+const REPO_RAW = 'https://raw.githubusercontent.com/DoktorYmir/Nordmarka/main/';
+const MEASUREMENTS_CSV = 'vanntemp_nordmarka.csv';
+
+const LAKES = [
+    { id: 'tryvann',    navn: 'Store Tryvannet',   lat: 59.99732,  lon: 10.66888,  moh: 396, areal: 0.45,
+      kort: '' },
+    { id: 'banntjern',  navn: 'Bånntjern',         lat: 59.991,    lon: 10.723,    moh: 248, areal: 0.0096, omtrent: true,
+      kort: 'Populært lite tjern å bade i' },
+    { id: 'sognsvann',  navn: 'Sognsvann',         lat: 59.975,    lon: 10.730,    moh: 183, areal: 0.33,
+      kort: 'Kalibrert mot isdatoer 1985–2025', forecastFile: 'yr_forecast.json', kalib: 'Isdatoer 1985–2025' },
+    { id: 'svartkulp',  navn: 'Svartkulp',         lat: 59.975976, lon: 10.738325, moh: 202, areal: 0.06,
+      kort: 'Lite tjern rett øst for Sognsvann', kalib: 'Regobs, 4 sesonger',
+      param: { mix_depth: 0.500, vind_faktor: 0.650, vind_is_terskel: 2.500, dTref: -2.159 } },   // MAE 0,2 d
+    { id: 'nblank',     navn: 'Nedre Blanksjø',    lat: 59.981468, lon: 10.738372, moh: 221, areal: 0.0073,
+      kort: 'Lite tjern like nord for Sognsvann' },
+    { id: 'oblank',     navn: 'Øvre Blanksjø',     lat: 59.989706, lon: 10.732997, moh: 284, areal: 0.0022,
+      kort: 'Det minste tjernet, svært skjermet' },
+    { id: 'aklungen',   navn: 'Store Åklungen',    lat: 60.070,    lon: 10.850,    moh: 293, areal: 0.1351, omtrent: true,
+      kort: 'Lynhytta i sydenden', kalib: 'Regobs, 4 sesonger',
+      param: { mix_depth: 1.250, vind_faktor: 0.650, vind_is_terskel: 4.300, dTref: -3.250 } },   // MAE 1,0 d
+    { id: 'kopperhaug', navn: 'Kobberhaugtjernet', lat: 59.995,    lon: 10.655,    moh: 428, areal: 0.0109, omtrent: true,
+      kort: 'Høyest av vannene, lite tjern', alias: ['Kopperhaugtjernet'] },
+    { id: 'bjornsjoen', navn: 'Bjørnsjøen',        lat: 60.07274,  lon: 10.66183,  moh: 337, areal: 2.53,
+      kort: 'Stor innsjø v Kikutstua', kalib: 'Regobs, 5 sesonger',
+      param: { mix_depth: 3.000, vind_faktor: 2.000, vind_is_terskel: 4.000, dTref: -3.036 } },   // MAE 5,0 d
+    { id: 'oyungen',    navn: 'Øyungen',           lat: 60.021,    lon: 10.767,    moh: 283, areal: 0.75, omtrent: true,
+      kort: 'Populært vann i Maridalen' },
+    { id: 'maridal',    navn: 'Maridalsvannet',    lat: 59.993,    lon: 10.783,    moh: 149, areal: 3.9,
+      kort: 'Stort og dypt drikkevann, åpent for vind. Bading er ikke tillatt.' },
+    { id: 'trollvann',  navn: 'Trollvann',         lat: 59.975,    lon: 10.815,    moh: 290, areal: 0.22, omtrent: true,
+      kort: 'Lite skogsvann i bunn av slalombakken' },
+];
+
+// ── PARAMETERE UT FRA AREAL ───────────────────────────────────────────────
+// Sognsvann (0,33 km²) er kalibrert og er fast punkt: der gir alle regler Sognsvanns verdier.
+// Større vann: dypere blandingslag (mer varme å kjøle ned), mer vind på flaten og
+// bølger som hindrer islegging. Mindre vann: grunnere blandingslag og mer le.
+const A_SOGN = 0.33;
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const LAPSE = 0.0065;   // °C per meter: luften blir kaldere med høyden
+
+function paramsFromArea(areal) {
+    const r = areal / A_SOGN;
+    const lg = Math.log10(r);
+    return {
+        mix_depth:       clamp(SOGNSVANN_PARAM.mix_depth * Math.pow(r, 0.4), 1.0, 4.0),
+        vind_faktor:     clamp(1 + 0.28 * lg, 0.5, 1.3),
+        vind_is_terskel: SOGNSVANN_PARAM.vind_is_terskel - 0.75 * Math.max(0, lg),
+    };
+}
+
+LAKES.forEach(l => {
+    l.P = { ...SOGNSVANN_PARAM, ...paramsFromArea(l.areal), ...(l.param || {}) };
+    // dT gjelder bare referanseåret (Blindern 94 moh.). Sognsvanns kalibrerte dT
+    // flyttes til hvert vanns høyde. Yr-prognosen er alt høydejustert og bruker dT = 0.
+    // l.param.dTref kan settes når vannet er kalibrert eget (se Jupyter-notebooken)
+    l.dTref = l.param?.dTref ?? (SOGNSVANN_PARAM.dT - LAPSE * (l.moh - 183));
+    l.forecastFile = l.forecastFile || `yr_forecast_${l.id}.json`;
+    l.metUrl = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${l.lat}&lon=${l.lon}&altitude=${l.moh}`;
+    l.measurements = [];
+    l.timeseries = null;
+    l.today = null;
+});
+
+// ── REFERANSEÅR 2025/26 (Blindern) ────────────────────────────────────────
+const REF_ROWS = (() => {
+    const keys = Object.keys(BLINDERN_DAILY).sort();
+    const rows = [];
+    for (let d = keys[0]; d <= keys[keys.length - 1]; d = addDays(d, 1)) {
+        const [temp, cloud, wind, precip, windMax] = getBlindernDay(d);
+        rows.push({ date: d, temp, cloud, wind, windMax: windMax ?? wind, precip: precip ?? 0 });
+    }
+    return rows;
+})();
+
+function buildReference(lake) {
+    // Startverdi som i «Sognsvann is»: snitt av de første 20 dagene + 1 °C
+    const first20 = REF_ROWS.slice(0, 20).map(r => r.temp);
+    const Tw0 = Math.min(22, Math.max(0.5, first20.reduce((a, b) => a + b, 0) / first20.length + 1));
+    return runIceModel(REF_ROWS, { Tw: Tw0 }, { param: lake.P, dT: lake.dTref });
+}
+LAKES.forEach(l => { l.ref = buildReference(l); });
+
+function isIced(r) { return r.ice_cm > 0; }
+
+// Tilstanden samme dato i referanseåret (aug 2025 → jul 2026)
+function getHistoricalRow(lake, dateStr) {
+    let r = lake.ref.find(x => x.date === dateStr);
+    if (!r) {
+        let mmdd = dateStr.slice(5);
+        if (mmdd === '02-29') mmdd = '02-28';
+        const month = parseInt(mmdd.slice(0, 2), 10);
+        const refDate = (month >= 8 ? '2025-' : '2026-') + mmdd;
+        r = lake.ref.find(x => x.date === refDate);
+    }
+    return r
+        ? { water: r.water, iced: isIced(r), Tw: r.Tw, h: r.ice_cm, sno: r.snow, hmaks: r.hmaks, varSirk: r.varSirk }
+        : { water: 5, iced: false, Tw: 5, h: 0, sno: 0, hmaks: 0 };
+}
+
+// Isperioder i referanseåret, f.eks. «21.11–01.12, 25.12–08.04»
+function icePeriods(lake) {
+    const out = [];
+    let start = null;
+    const fmt = d => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
+    lake.ref.forEach((r, i) => {
+        const iced = isIced(r);
+        if (iced && start === null) start = r.date;
+        if ((!iced || i === lake.ref.length - 1) && start !== null) {
+            out.push(`${fmt(start)}–${fmt(iced ? r.date : lake.ref[i - 1].date)}`);
+            start = null;
+        }
+    });
+    return out.length ? out.join(', ') : 'ingen is';
+}
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+const todayStr = osloDateStr(new Date());
+const CALIBRATION_DAYS = 10;   // målinger nyere enn dette brukes som startpunkt
+const ICE_MEMORY_DAYS = 45;    // en måling «islagt» (0) gjelder så lenge før den regnes som for gammel
+
+function sortNewestFirst(arr) {
+    return [...arr].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+// Startpunkt: nyeste måling fra siste 10 dager, ellers modellert tilstand
+// samme dato i referanseåret. En måling på 0 °C betyr islagt.
+function getStartPoint(lake) {
+    const hist = getHistoricalRow(lake, todayStr);
+    const latest = sortNewestFirst(lake.measurements.filter(m => m.date <= todayStr))[0];
+    const age = latest ? daysBetween(latest.date, todayStr) : Infinity;
+    // Islagt (0 °C): isen forsvinner ikke av seg selv, så målingen gjelder i inntil ICE_MEMORY_DAYS.
+    // Fra startpunktet regner modellen videre med Yr-varselet og kan smelte isen.
+    if (latest && latest.temp <= 0 && age <= ICE_MEMORY_DAYS) {
+        const h = Math.max(hist.h, 10);
+        return { state: { Tw: 0, h, sno: hist.h > 0 ? hist.sno : 0, hmaks: Math.max(hist.hmaks, h) },
+                 temp: 0, date: latest.date, fromMeasurement: true, iced: true };
+    }
+    if (latest && age <= CALIBRATION_DAYS) {
+        return { state: { Tw: latest.temp, h: 0, sno: 0, hmaks: 0 },
+                 temp: latest.temp, date: latest.date, fromMeasurement: true, iced: false };
+    }
+    return { state: { Tw: hist.Tw, h: hist.h, sno: hist.sno, hmaks: hist.hmaks, varSirk: hist.varSirk },
+             fromMeasurement: false, iced: hist.iced, latest };
+}
+
+// ── NETTVERK ──────────────────────────────────────────────────────────────
+async function fetchWithTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+        return await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// ── MÅLINGER: ÉN CSV FOR ALLE VANN ────────────────────────────────────────
+// Én kolonne per vann, én rad per dato. Tomme celler betyr ingen måling.
+//   Dato,Sognsvann,Maridalsvannet,Bånntjern
+//   25.11.2026,0,,
+//   28.11.2026,,3.4,0
+// Komma som skilletegn og punktum som desimaltegn. Semikolon med desimalkomma
+// (slik norsk Excel lagrer CSV) går også.
+const normName = s => s.normalize('NFC').toLowerCase().replace(/[\s_\-.]/g, '');
+
+function findLake(header) {
+    const h = normName(header);
+    return LAKES.find(l => normName(l.navn) === h || normName(l.id) === h
+                         || (l.alias || []).some(a => normName(a) === h)
+                         || normName(l.navn.replace(/^(store|nedre|øvre)\s+/i, '')) === h && !/^(nedre|øvre)/i.test(l.navn));
+}
+
+function parseMeasurementsCSV(text) {
+    const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+    const byLake = {};
+    if (lines.length < 1) return byLake;
+    const header = lines[0];
+    const delim = header.includes(';') ? ';' : header.includes('\t') ? '\t' : ',';
+    const cols = splitCSVLine(header, delim);
+    const colLake = cols.map((c, i) => (i === 0 ? null : findLake(c) || null));
+    cols.forEach((c, i) => { if (i > 0 && c && !colLake[i]) console.warn(`Ukjent vann i målefilen: «${c}»`); });
+
+    lines.slice(1).forEach((line, n) => {
+        const parts = splitCSVLine(line, delim);
+        if (parts.length > cols.length && parts.slice(cols.length).some(p => p !== '')) {
+            // Typisk desimalkomma uten anførselstegn – raden ville havnet i feil kolonne
+            console.warn(`Rad ${n + 2} i målefilen har for mange felt og hoppes over: ${line}`);
+            return;
+        }
+        const date = parseCSVDate(parts[0] || '');
+        if (!date) return;
+        parts.slice(1).forEach((v, j) => {
+            const lake = colLake[j + 1];
+            if (!lake || v === '') return;
+            const temp = parseFloat(v.replace(',', '.'));
+            if (isNaN(temp)) return;
+            (byLake[lake.id] = byLake[lake.id] || []).push({ date, temp });
+        });
+    });
+    return byLake;
+}
+
+async function loadMeasurements() {
+    try {
+        const resp = await fetchWithTimeout(REPO_RAW + MEASUREMENTS_CSV + '?nocache=' + Date.now(), 8000);
+        if (resp.status === 404) return;
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const byLake = parseMeasurementsCSV(await resp.text());
+        LAKES.forEach(l => { l.measurements = byLake[l.id] || []; });
+    } catch (err) {
+        console.warn('Målefilen kunne ikke leses:', err);
+    }
+}
+
+// ── VÆRMELDING ────────────────────────────────────────────────────────────
+// 1) Ved sidelasting: lagrede filer i repoet (oppdateres av GitHub Actions).
+// 2) Knappen «Oppdater værmelding», eller hvis en fil mangler: direkte fra MET.
+const LIVE_SOURCES = [
+    { name: 'api.met.no',   build: url => url,                                                          extract: async r => r.json() },
+    { name: 'corsproxy.io', build: url => `https://corsproxy.io/?${encodeURIComponent(url)}`,           extract: async r => r.json() },
+    { name: 'allorigins',   build: url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, extract: async r => { const w = await r.json(); return JSON.parse(w.contents); } }
+];
+
+function validForecast(data) {
+    const ts = data?.properties?.timeseries;
+    return Array.isArray(ts) && ts.length > 0;
+}
+function coversToday(data) {
+    const ts = data.properties.timeseries;
+    return osloDateStr(new Date(ts[ts.length - 1].time)) >= todayStr;
+}
+
+async function loadForecastFromFile(lake) {
+    const resp = await fetchWithTimeout(REPO_RAW + lake.forecastFile + '?t=' + Date.now(), 8000);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!validForecast(data) || !coversToday(data)) throw new Error('Tom eller utdatert værmeldingsfil');
+    return data;
+}
+
+async function fetchLiveForecast(lake) {
+    for (const src of LIVE_SOURCES) {
+        try {
+            const resp = await fetchWithTimeout(src.build(lake.metUrl), 10000);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await src.extract(resp);
+            if (!validForecast(data)) throw new Error('Uventet svar');
+            return data;
+        } catch (err) {
+            console.warn(`${lake.navn}: kilde "${src.name}" feilet:`, err);
+        }
+    }
+    throw new Error('Alle kilder feilet');
+}
+
+function applyForecast(lake, data) {
+    lake.timeseries = data.properties.timeseries;
+    lake.updated = data.properties.meta?.updated_at || null;
+}
+
+function cloudFromSymbol(sym) {
+    sym = sym || '';
+    if (sym.includes('clearsky')) return 1;
+    if (sym.includes('fair')) return 2;
+    if (sym.includes('partlycloudy')) return 4;
+    if (sym.includes('rain') || sym.includes('snow') || sym.includes('sleet')) return 7;
+    return 5;
+}
+
+// Timesverdier fra Yr → døgnverdier (norsk tid) fra i dag og 8 dager frem
+function dailyFromTimeseries(timeseries) {
+    const dailyData = {};
+    let precipCoveredUntil = 0;
+    timeseries.forEach(entry => {
+        const t = new Date(entry.time);
+        const date = osloDateStr(t);
+        const hour = osloHour(t);
+        const det  = entry.data.instant.details;
+        if (!dailyData[date]) dailyData[date] = { temps: [], clouds: [], winds: [], precip: 0, symbol: null, symbolHour: null };
+        const dd = dailyData[date];
+        dd.temps.push(det.air_temperature);
+        if (det.cloud_area_fraction != null) dd.clouds.push(det.cloud_area_fraction);
+        if (det.wind_speed != null)          dd.winds.push(det.wind_speed);
+        // Nedbør: timesverdier der de finnes, ellers 6-timersverdier, uten dobbelttelling
+        const t0 = t.getTime();
+        const p1 = entry.data.next_1_hours?.details?.precipitation_amount;
+        const p6 = entry.data.next_6_hours?.details?.precipitation_amount;
+        if (t0 >= precipCoveredUntil) {
+            if (p1 != null)      { dd.precip += p1; precipCoveredUntil = t0 + 3600e3; }
+            else if (p6 != null) { dd.precip += p6; precipCoveredUntil = t0 + 6 * 3600e3; }
+        }
+        // Symbol fra dagtid (8–18 norsk tid), helst kl. 12
+        if (hour >= 8 && hour <= 18) {
+            const sym = entry.data.next_1_hours?.summary?.symbol_code
+                     || entry.data.next_6_hours?.summary?.symbol_code
+                     || null;
+            if (sym && (dd.symbolHour === null || hour === 12)) {
+                dd.symbol = sym;
+                dd.symbolHour = hour;
+            }
+        }
+    });
+
+    const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+    return Object.keys(dailyData).sort().filter(d => d >= todayStr).slice(0, 8).map(date => {
+        const dd = dailyData[date];
+        return {
+            date,
+            temp:    avg(dd.temps),
+            cloud:   dd.clouds.length ? avg(dd.clouds) / 100 * 8 : cloudFromSymbol(dd.symbol),
+            wind:    dd.winds.length ? avg(dd.winds) : 2.5,
+            windMax: dd.winds.length ? Math.max(...dd.winds) : 2.5,
+            precip:  dd.precip,
+            symbol:  dd.symbol,
+        };
+    });
+}
+
+// ── VISNING ───────────────────────────────────────────────────────────────
+function fmtNum(x, dec = 1) { return Number(x).toFixed(dec).replace('.', ',').replace('-', '−'); }
+function fmtArea(km2) {
+    if (km2 < 0.1) return `${Math.round(km2 * 1e6).toLocaleString('nb-NO')} m²`;
+    return `${fmtNum(km2, km2 < 10 ? 2 : 1)} km²`;
+}
+
+function buildLakeCards() {
+    document.getElementById('lakeNav').innerHTML = LAKES.map(l =>
+        `<a class="chip" href="#lake-${l.id}"><span class="chip-name">${l.navn}</span><span class="chip-val" id="chip-${l.id}">…</span></a>`
+    ).join('');
+    document.getElementById('lakes').innerHTML = LAKES.map(lake => `
+        <section class="card lake-card" id="lake-${lake.id}">
+            <div class="lake-head">
+                <h2>${lake.navn}</h2>
+                <span class="lake-meta">${fmtArea(lake.areal)} · ${lake.moh} moh.</span>
+            </div>
+            <p class="subtitle">${lake.kort}</p>
+            <a class="history-link" href="tidligere-aar.html#vann-${lake.id}">Slik har modellen truffet tidligere år →</a>
+            <div id="fc-${lake.id}" class="forecast-container">
+                <p class="loading">Laster inn værdata…</p>
+            </div>
+            <p class="lake-note" id="note-${lake.id}"></p>
+        </section>`).join('');
+}
+
+function weatherEmoji(symbol) {
+    if (!symbol) return '☁️';
+    if (symbol.includes('clearsky')) return '☀️';
+    if (symbol.includes('fair')) return '🌤️';
+    if (symbol.includes('partlycloudy')) return '⛅';
+    if (symbol.includes('rain')) return '🌧️';
+    if (symbol.includes('sleet')) return '🌨️';
+    if (symbol.includes('snow')) return '❄️';
+    if (symbol.includes('fog')) return '🌫️';
+    return '☁️';
+}
+
+function dayCardHtml(row, sim) {
+    const isToday = row.date === todayStr;
+    const dateObj = new Date(row.date + 'T12:00:00');
+    const days = ['Søn', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør'];
+    const emoji = isToday && osloHour(new Date()) > 18 ? '' : weatherEmoji(row.symbol);
+    const iced = isIced(sim);
+    return `
+        <div class="day-card${isToday ? ' today' : ''}">
+            <div class="day-name">${isToday ? 'I dag' : days[dateObj.getDay()]}</div>
+            <div class="day-date">${dateObj.getDate()}/${dateObj.getMonth() + 1}</div>
+            <div class="weather-icon">${emoji}</div>
+            <div class="temp-air">Luft: ${row.temp.toFixed(1)}°C</div>
+            ${iced
+                ? '<div class="temp-water" role="img" aria-label="Snøkrystall">❄️</div><div class="ice-label">Vannet er islagt</div>'
+                : `<div class="temp-water">${sim.water.toFixed(1)}°C</div>`}
+        </div>`;
+}
+
+function setChip(lake, iced, water) {
+    const el = document.getElementById(`chip-${lake.id}`);
+    if (!el) return;
+    el.textContent = water == null ? '–' : iced ? '❄️ Vannet er islagt' : `${fmtNum(water)}°`;
+    el.parentElement.classList.toggle('iced', !!iced);
+}
+
+function renderLake(lake) {
+    const box  = document.getElementById(`fc-${lake.id}`);
+    const note = document.getElementById(`note-${lake.id}`);
+    const start = getStartPoint(lake);
+    const rows = lake.timeseries ? dailyFromTimeseries(lake.timeseries) : [];
+
+    if (!rows.length) {
+        const h = getHistoricalRow(lake, todayStr);
+        box.innerHTML = `<p class="loading">Klarte ikke å hente værmelding. Samme dato i fjor viste modellen ${h.iced ? 'islagt vann' : fmtNum(h.water) + ' °C'}.</p>`;
+        note.textContent = '';
+        setChip(lake, null, null);
+        return;
+    }
+
+    const sim = runIceModel(rows, start.state, { param: lake.P, dT: 0 });
+    box.innerHTML = rows.slice(0, 7).map((r, i) => dayCardHtml(r, sim[i])).join('');
+    const today = rows[0].date === todayStr ? sim[0] : null;
+    setChip(lake, today && isIced(today), today ? today.water : null);
+
+    const n = lake.measurements.length;
+    if (start.fromMeasurement) {
+        note.textContent = `Starter fra målingen ${formatNorDate(start.date)} (${start.iced ? 'islagt' : fmtNum(start.temp) + ' °C'}).`;
+    } else if (n) {
+        note.textContent = `Siste måling er eldre enn ${CALIBRATION_DAYS} dager (${formatNorDate(start.latest.date)}). Starter fra modellert tilstand samme dato i fjor.`;
+    } else {
+        note.textContent = 'Ingen målinger ennå. Starter fra modellert tilstand samme dato i fjor.';
+    }
+}
+
+function setStatus(text) {
+    document.getElementById('forecastStatus').textContent = text;
+    document.getElementById('refreshStatus').textContent  = text;
+}
+
+function updateStatus() {
+    const times = LAKES.map(l => l.updated).filter(Boolean).map(t => new Date(t));
+    const missing = LAKES.filter(l => !l.timeseries).map(l => l.navn);
+    let text = '';
+    if (times.length) {
+        const oldest = new Date(Math.min(...times));
+        text = `Værmelding fra Yr/MET, oppdatert ${oldest.toLocaleString('nb-NO', { timeZone: 'Europe/Oslo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.`;
+    }
+    if (missing.length) text += ` Mangler værmelding for ${missing.join(', ')}.`;
+    setStatus(text.trim() || 'Fant ingen værmelding. Prøv «Oppdater værmelding» nederst på siden.');
+}
+
+// ── PARAMETERTABELL (én rad per vann) ─────────────────────────────────────
+function renderParamTable() {
+    const sogn = LAKES.find(l => l.id === 'sognsvann');
+    const cols = [
+        { label: 'Areal',                          val: l => fmtArea(l.areal), cmp: false },
+        { label: 'Høyde (moh.)',                   val: l => String(l.moh), cmp: false },
+        { label: 'Kalibrert mot',                  val: l => l.kalib || 'Arealregler', cmp: false },
+        { label: 'Blandings&shy;dybde (m)',        val: l => fmtNum(l.P.mix_depth, 2) },
+        { label: 'Vind&shy;faktor',                val: l => fmtNum(l.P.vind_faktor, 2) },
+        { label: 'Vindgrense is (m/s ved vannet)', val: l => fmtNum(l.P.vind_is_terskel, 1) },
+        { label: '… tilsvarer i Yr (m/s)',         val: l => fmtNum(l.P.vind_is_terskel / l.P.vind_faktor, 1) },
+        { label: 'dT fra Blindern (°C)',           val: l => fmtNum(l.dTref, 2) },
+        { label: 'Modellert is 2025/26',           val: l => icePeriods(l), cmp: false, wide: true },
+    ];
+    const head = `<tr><th>Vann</th>${cols.map(c => `<th${c.wide ? ' class="wide"' : ''}>${c.label}</th>`).join('')}</tr>`;
+    const body = LAKES.map(l => {
+        const cells = cols.map(c => {
+            const v = c.val(l);
+            const diff = c.cmp !== false && l !== sogn && v !== c.val(sogn);
+            return `<td class="${diff ? 'diff' : ''}${c.wide ? ' wide' : ''}">${v}</td>`;
+        }).join('');
+        return `<tr${l === sogn ? ' class="anchor"' : ''}><th scope="row">${l.navn}${l.omtrent ? '<sup title="Omtrentlige koordinater">*</sup>' : ''}</th>${cells}</tr>`;
+    }).join('');
+    document.getElementById('paramTable').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+}
+
+// ── START ─────────────────────────────────────────────────────────────────
+async function loadForecast(lake) {
+    try {
+        applyForecast(lake, await loadForecastFromFile(lake));
+    } catch (err) {
+        console.warn(`${lake.navn}: lagret værmelding mangler – henter direkte fra MET.`, err);
+        try { applyForecast(lake, await fetchLiveForecast(lake)); } catch (e) { /* vises som manglende */ }
+    }
+}
+
+async function refreshForecast() {
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    btn.textContent = 'Henter værmelding…';
+    await Promise.allSettled(LAKES.map(async lake => {
+        try {
+            applyForecast(lake, await fetchLiveForecast(lake));
+            renderLake(lake);
+        } catch (err) { /* beholder lagret værmelding */ }
+    }));
+    updateStatus();
+    btn.disabled = false;
+    btn.textContent = 'Oppdater værmelding';
+}
+
+async function init() {
+    buildLakeCards();
+    renderParamTable();
+    const measured = loadMeasurements();
+    await Promise.allSettled(LAKES.map(async lake => {
+        await loadForecast(lake);
+        await measured;
+        renderLake(lake);
+    }));
+    updateStatus();
+}
+init();
+
+</script>
+</body>
+</html>
