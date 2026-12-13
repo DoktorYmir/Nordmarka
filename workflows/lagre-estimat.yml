@@ -1,0 +1,35 @@
+# Lagrer modellens estimerte vanntemperatur og istykkelse for alle vannene hver søndag
+# i estimert_vanntemp.csv og estimert_is.csv. Bruker værmeldingsfilene som «Hent værmelding»
+# lagrer kl. 04:00 UTC, så denne kjører litt etter.
+name: Lagre ukentlig estimat
+
+on:
+  schedule:
+    - cron: '30 5 * * 0'   # søndager 05:30 UTC (06:30 norsk vintertid)
+  workflow_dispatch:       # kan også kjøres manuelt fra Actions-fanen
+
+permissions:
+  contents: write
+
+jobs:
+  lagre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Beregn dagens estimat
+        run: node lagre_estimat.js index.html
+
+      - name: Lagre i repoet
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add estimert_vanntemp.csv estimert_is.csv
+          git diff --cached --quiet && echo "Ingen endring" && exit 0
+          git commit -m "Ukentlig estimat $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
