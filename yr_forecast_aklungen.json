@@ -1,7 +1,7 @@
 {
   "properties": {
     "meta": {
-      "updated_at": "2026-12-14T09:28:55Z",
+      "updated_at": "2026-12-14T10:27:47Z",
       "units": {
         "air_pressure_at_sea_level": "hPa",
         "air_temperature": "celsius",
@@ -14,70 +14,12 @@
     },
     "timeseries": [
       {
-        "time": "2026-12-14T09:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -11.2,
-              "cloud_area_fraction": 93.0,
-              "wind_speed": 0.3,
-              "wind_from_direction": 323.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-14T10:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -10.6,
-              "cloud_area_fraction": 92.7,
-              "wind_speed": 0.3,
-              "wind_from_direction": 37.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsnow"
-            },
-            "details": {
-              "precipitation_amount": 0.7
-            }
-          }
-        }
-      },
-      {
         "time": "2026-12-14T11:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -9.9,
-              "cloud_area_fraction": 89.0,
+              "air_temperature": -9.8,
+              "cloud_area_fraction": 93.0,
               "wind_speed": 0.6,
               "wind_from_direction": 118.0
             }
@@ -105,8 +47,8 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -9.4,
-              "cloud_area_fraction": 95.6,
+              "air_temperature": -9.3,
+              "cloud_area_fraction": 97.7,
               "wind_speed": 0.9,
               "wind_from_direction": 135.0
             }
@@ -134,8 +76,8 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -8.9,
-              "cloud_area_fraction": 99.4,
+              "air_temperature": -8.8,
+              "cloud_area_fraction": 99.6,
               "wind_speed": 1.0,
               "wind_from_direction": 139.0
             }
@@ -163,7 +105,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -8.7,
+              "air_temperature": -8.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.0,
               "wind_from_direction": 143.0
@@ -192,7 +134,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -8.4,
+              "air_temperature": -8.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
               "wind_from_direction": 132.0
@@ -221,7 +163,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -7.4,
+              "air_temperature": -7.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
               "wind_from_direction": 124.0
@@ -308,7 +250,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -5.6,
+              "air_temperature": -5.7,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.0,
               "wind_from_direction": 164.0
@@ -366,7 +308,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -4.3,
+              "air_temperature": -4.4,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.7,
               "wind_from_direction": 175.0
@@ -482,7 +424,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.4,
+              "air_temperature": -2.5,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.0,
               "wind_from_direction": 199.0
@@ -511,7 +453,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.3,
+              "air_temperature": -2.5,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.7,
               "wind_from_direction": 198.0
@@ -540,7 +482,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.2,
+              "air_temperature": -2.4,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.6,
               "wind_from_direction": 201.0
@@ -569,7 +511,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.0,
+              "air_temperature": -2.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.8,
               "wind_from_direction": 196.0
@@ -598,7 +540,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.9,
+              "air_temperature": -2.0,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.2,
               "wind_from_direction": 198.0
@@ -656,7 +598,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.5,
+              "air_temperature": -1.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.5,
               "wind_from_direction": 214.0
@@ -685,7 +627,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.2,
+              "air_temperature": -1.4,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.8,
               "wind_from_direction": 220.0
@@ -714,7 +656,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.6,
+              "air_temperature": -1.0,
               "cloud_area_fraction": 100.0,
               "wind_speed": 3.3,
               "wind_from_direction": 223.0
@@ -743,7 +685,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.1,
+              "air_temperature": -0.3,
               "cloud_area_fraction": 99.0,
               "wind_speed": 3.7,
               "wind_from_direction": 226.0
@@ -772,7 +714,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.7,
+              "air_temperature": 0.3,
               "cloud_area_fraction": 94.7,
               "wind_speed": 3.6,
               "wind_from_direction": 230.0
@@ -801,7 +743,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.1,
+              "air_temperature": 0.9,
               "cloud_area_fraction": 83.9,
               "wind_speed": 4.2,
               "wind_from_direction": 234.0
@@ -830,7 +772,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.0,
+              "air_temperature": 0.9,
               "cloud_area_fraction": 65.0,
               "wind_speed": 3.6,
               "wind_from_direction": 240.0
@@ -888,7 +830,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.7,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 64.4,
               "wind_speed": 2.7,
               "wind_from_direction": 244.0
@@ -917,7 +859,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.2,
+              "air_temperature": -1.1,
               "cloud_area_fraction": 66.9,
               "wind_speed": 2.0,
               "wind_from_direction": 250.0
@@ -946,7 +888,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.8,
+              "air_temperature": -1.7,
               "cloud_area_fraction": 73.6,
               "wind_speed": 1.9,
               "wind_from_direction": 249.0
@@ -975,7 +917,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.2,
+              "air_temperature": -2.0,
               "cloud_area_fraction": 73.2,
               "wind_speed": 1.5,
               "wind_from_direction": 246.0
@@ -1004,7 +946,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.1,
+              "air_temperature": -1.9,
               "cloud_area_fraction": 89.1,
               "wind_speed": 1.1,
               "wind_from_direction": 251.0
@@ -1033,7 +975,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.1,
+              "air_temperature": -1.9,
               "cloud_area_fraction": 95.6,
               "wind_speed": 1.6,
               "wind_from_direction": 234.0
@@ -1062,7 +1004,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.9,
+              "air_temperature": -1.8,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.0,
               "wind_from_direction": 260.0
@@ -1091,7 +1033,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.3,
+              "air_temperature": -1.2,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.8,
               "wind_from_direction": 241.0
@@ -1120,7 +1062,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.7,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.8,
               "wind_from_direction": 235.0
@@ -1207,7 +1149,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.4,
+              "air_temperature": 0.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.1,
               "wind_from_direction": 232.0
@@ -1236,7 +1178,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.4,
+              "air_temperature": 0.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
               "wind_from_direction": 255.0
@@ -1265,7 +1207,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.8,
+              "air_temperature": 0.7,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.0,
               "wind_from_direction": 249.0
@@ -1294,7 +1236,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.3,
+              "air_temperature": 1.2,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.4,
               "wind_from_direction": 208.0
@@ -1323,7 +1265,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.2,
+              "air_temperature": 1.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.8,
               "wind_from_direction": 266.0
@@ -1352,7 +1294,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.5,
+              "air_temperature": 1.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.2,
               "wind_from_direction": 267.0
@@ -1381,7 +1323,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.4,
+              "air_temperature": 1.2,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.9,
               "wind_from_direction": 236.0
@@ -1410,7 +1352,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.8,
+              "air_temperature": 1.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.1,
               "wind_from_direction": 240.0
@@ -1439,7 +1381,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 2.4,
+              "air_temperature": 1.9,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.4,
               "wind_from_direction": 229.0
@@ -1468,7 +1410,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 2.9,
+              "air_temperature": 2.4,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.8,
               "wind_from_direction": 237.0
@@ -1497,7 +1439,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 3.1,
+              "air_temperature": 2.7,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.0,
               "wind_from_direction": 238.0
@@ -1548,7 +1490,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 2.2,
+              "air_temperature": 2.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.1,
               "wind_from_direction": 265.0
@@ -1570,7 +1512,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 2.2,
+              "air_temperature": 2.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
               "wind_from_direction": 263.0
@@ -1636,7 +1578,7 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 2.8,
+              "air_temperature": 2.7,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
               "wind_from_direction": 310.0
