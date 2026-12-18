@@ -1,7 +1,7 @@
 {
   "properties": {
     "meta": {
-      "updated_at": "2026-12-17T10:28:52Z",
+      "updated_at": "2026-12-18T09:28:34Z",
       "units": {
         "air_pressure_at_sea_level": "hPa",
         "air_temperature": "celsius",
@@ -14,709 +14,13 @@
     },
     "timeseries": [
       {
-        "time": "2026-12-17T10:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.5,
-              "cloud_area_fraction": 71.5,
-              "wind_speed": 1.9,
-              "wind_from_direction": 261.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "fair_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T11:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.1,
-              "cloud_area_fraction": 53.6,
-              "wind_speed": 1.1,
-              "wind_from_direction": 258.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "clearsky_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T12:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.5,
-              "cloud_area_fraction": 35.7,
-              "wind_speed": 1.2,
-              "wind_from_direction": 240.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fair_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "clearsky_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T13:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.4,
-              "cloud_area_fraction": 17.9,
-              "wind_speed": 1.4,
-              "wind_from_direction": 243.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fair_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "clearsky_day"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T14:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.1,
-              "cloud_area_fraction": 0.0,
-              "wind_speed": 1.4,
-              "wind_from_direction": 238.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T15:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.9,
-              "cloud_area_fraction": 0.0,
-              "wind_speed": 1.3,
-              "wind_from_direction": 223.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T16:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -3.1,
-              "cloud_area_fraction": 0.0,
-              "wind_speed": 1.3,
-              "wind_from_direction": 219.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "fair_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T17:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -3.0,
-              "cloud_area_fraction": 0.1,
-              "wind_speed": 1.8,
-              "wind_from_direction": 215.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T18:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -3.0,
-              "cloud_area_fraction": 0.2,
-              "wind_speed": 1.4,
-              "wind_from_direction": 206.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T19:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.8,
-              "cloud_area_fraction": 2.7,
-              "wind_speed": 1.5,
-              "wind_from_direction": 218.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "clearsky_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T20:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.8,
-              "cloud_area_fraction": 19.6,
-              "wind_speed": 1.7,
-              "wind_from_direction": 221.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fair_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T21:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.7,
-              "cloud_area_fraction": 40.5,
-              "wind_speed": 1.7,
-              "wind_from_direction": 211.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T22:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.4,
-              "cloud_area_fraction": 94.7,
-              "wind_speed": 1.9,
-              "wind_from_direction": 207.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-17T23:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.9,
-              "cloud_area_fraction": 98.6,
-              "wind_speed": 2.3,
-              "wind_from_direction": 205.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T00:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.7,
-              "cloud_area_fraction": 97.2,
-              "wind_speed": 2.9,
-              "wind_from_direction": 200.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T01:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -2.0,
-              "cloud_area_fraction": 75.3,
-              "wind_speed": 3.2,
-              "wind_from_direction": 203.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "partlycloudy_night"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T02:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.8,
-              "cloud_area_fraction": 99.1,
-              "wind_speed": 3.5,
-              "wind_from_direction": 206.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T03:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.6,
-              "cloud_area_fraction": 99.9,
-              "wind_speed": 2.9,
-              "wind_from_direction": 199.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T04:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.3,
-              "cloud_area_fraction": 99.9,
-              "wind_speed": 2.7,
-              "wind_from_direction": 194.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "fog"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T05:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -1.0,
-              "cloud_area_fraction": 98.0,
-              "wind_speed": 2.8,
-              "wind_from_direction": 192.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 0.5
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T06:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.5,
-              "cloud_area_fraction": 97.1,
-              "wind_speed": 3.1,
-              "wind_from_direction": 188.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsnow"
-            },
-            "details": {
-              "precipitation_amount": 0.6
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T07:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.2,
-              "cloud_area_fraction": 98.9,
-              "wind_speed": 3.6,
-              "wind_from_direction": 184.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fog"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsnow"
-            },
-            "details": {
-              "precipitation_amount": 0.7
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T08:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.1,
-              "cloud_area_fraction": 99.8,
-              "wind_speed": 3.6,
-              "wind_from_direction": 176.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fog"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsnow"
-            },
-            "details": {
-              "precipitation_amount": 0.9
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T09:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.2,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.2,
-              "wind_from_direction": 170.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "fog"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsnow"
-            },
-            "details": {
-              "precipitation_amount": 1.0
-            }
-          }
-        }
-      },
-      {
         "time": "2026-12-18T10:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.7,
+              "air_temperature": -0.1,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.9,
+              "wind_speed": 3.8,
               "wind_from_direction": 174.0
             }
           },
@@ -733,7 +37,7 @@
               "symbol_code": "lightsnow"
             },
             "details": {
-              "precipitation_amount": 1.0
+              "precipitation_amount": 1.6
             }
           }
         }
@@ -743,18 +47,18 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.9,
+              "air_temperature": 0.1,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.2,
-              "wind_from_direction": 177.0
+              "wind_speed": 3.4,
+              "wind_from_direction": 175.0
             }
           },
           "next_1_hours": {
             "summary": {
-              "symbol_code": "lightsleet"
+              "symbol_code": "snow"
             },
             "details": {
-              "precipitation_amount": 0.2
+              "precipitation_amount": 0.4
             }
           },
           "next_6_hours": {
@@ -762,7 +66,7 @@
               "symbol_code": "lightsnow"
             },
             "details": {
-              "precipitation_amount": 0.9
+              "precipitation_amount": 1.8
             }
           }
         }
@@ -772,10 +76,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.9,
+              "air_temperature": 0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.4,
-              "wind_from_direction": 153.0
+              "wind_speed": 3.6,
+              "wind_from_direction": 165.0
             }
           },
           "next_1_hours": {
@@ -791,7 +95,7 @@
               "symbol_code": "lightsnow"
             },
             "details": {
-              "precipitation_amount": 0.8
+              "precipitation_amount": 1.5
             }
           }
         }
@@ -801,10 +105,68 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.0,
+              "air_temperature": 0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.9,
-              "wind_from_direction": 150.0
+              "wind_speed": 3.2,
+              "wind_from_direction": 157.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsnow"
+            },
+            "details": {
+              "precipitation_amount": 0.3
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsnow"
+            },
+            "details": {
+              "precipitation_amount": 1.4
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T14:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.2,
+              "wind_from_direction": 155.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "fog"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsnow"
+            },
+            "details": {
+              "precipitation_amount": 1.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T15:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.8,
+              "wind_from_direction": 154.0
             }
           },
           "next_1_hours": {
@@ -817,68 +179,10 @@
           },
           "next_6_hours": {
             "summary": {
-              "symbol_code": "lightsleet"
+              "symbol_code": "snow"
             },
             "details": {
-              "precipitation_amount": 0.9
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T14:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 1.1,
-              "cloud_area_fraction": 98.0,
-              "wind_speed": 4.5,
-              "wind_from_direction": 160.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 1.7
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T15:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.9,
-              "cloud_area_fraction": 99.9,
-              "wind_speed": 4.6,
-              "wind_from_direction": 160.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 2.8
+              "precipitation_amount": 2.9
             }
           }
         }
@@ -888,10 +192,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.5,
+              "air_temperature": -0.1,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.3,
-              "wind_from_direction": 141.0
+              "wind_speed": 4.2,
+              "wind_from_direction": 139.0
             }
           },
           "next_1_hours": {
@@ -899,7 +203,152 @@
               "symbol_code": "lightsnow"
             },
             "details": {
-              "precipitation_amount": 0.1
+              "precipitation_amount": 0.3
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "snow"
+            },
+            "details": {
+              "precipitation_amount": 3.7
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T17:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.3,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.6,
+              "wind_from_direction": 138.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsnow"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.1
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T18:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.6,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.7,
+              "wind_from_direction": 134.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsnow"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.4
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T19:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.6,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.0,
+              "wind_from_direction": 119.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.6
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.5
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T20:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.5,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.6,
+              "wind_from_direction": 125.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "heavysleet"
+            },
+            "details": {
+              "precipitation_amount": 1.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.4
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-18T21:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.6,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.9,
+              "wind_from_direction": 121.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "heavysnow"
+            },
+            "details": {
+              "precipitation_amount": 1.1
             }
           },
           "next_6_hours": {
@@ -913,158 +362,13 @@
         }
       },
       {
-        "time": "2026-12-18T17:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.0,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 5.1,
-              "wind_from_direction": 136.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 0.1
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 4.3
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T18:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.2,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 5.4,
-              "wind_from_direction": 132.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 0.4
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 4.7
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T19:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.4,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.8,
-              "wind_from_direction": 133.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 0.9
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 4.6
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T20:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.5,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.9,
-              "wind_from_direction": 126.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "heavysleet"
-            },
-            "details": {
-              "precipitation_amount": 1.1
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 4.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-18T21:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": -0.5,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.7,
-              "wind_from_direction": 126.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 0.9
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 3.3
-            }
-          }
-        }
-      },
-      {
         "time": "2026-12-18T22:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.5,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.7,
+              "wind_speed": 5.4,
               "wind_from_direction": 126.0
             }
           },
@@ -1073,7 +377,7 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 0.8
+              "precipitation_amount": 0.7
             }
           },
           "next_6_hours": {
@@ -1091,10 +395,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.4,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.9,
-              "wind_from_direction": 126.0
+              "wind_speed": 5.4,
+              "wind_from_direction": 129.0
             }
           },
           "next_1_hours": {
@@ -1110,7 +414,7 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 2.7
+              "precipitation_amount": 2.9
             }
           }
         }
@@ -1120,10 +424,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.3,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 4.7,
-              "wind_from_direction": 131.0
+              "wind_from_direction": 133.0
             }
           },
           "next_1_hours": {
@@ -1139,7 +443,7 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 2.8
+              "precipitation_amount": 3.1
             }
           }
         }
@@ -1149,10 +453,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.1,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.7,
-              "wind_from_direction": 135.0
+              "wind_speed": 4.6,
+              "wind_from_direction": 136.0
             }
           },
           "next_1_hours": {
@@ -1168,7 +472,7 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 3.5
+              "precipitation_amount": 3.7
             }
           }
         }
@@ -1178,15 +482,15 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.1,
+              "air_temperature": -0.4,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.8,
-              "wind_from_direction": 138.0
+              "wind_speed": 4.5,
+              "wind_from_direction": 137.0
             }
           },
           "next_1_hours": {
             "summary": {
-              "symbol_code": "lightsleet"
+              "symbol_code": "sleet"
             },
             "details": {
               "precipitation_amount": 0.4
@@ -1197,7 +501,7 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 3.9
+              "precipitation_amount": 4.1
             }
           }
         }
@@ -1207,39 +511,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.3,
+              "air_temperature": 0.0,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.5,
-              "wind_from_direction": 138.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 0.4
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 4.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-19T04:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.5,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.3,
-              "wind_from_direction": 136.0
+              "wind_speed": 4.4,
+              "wind_from_direction": 137.0
             }
           },
           "next_1_hours": {
@@ -1255,77 +530,19 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 3.9
+              "precipitation_amount": 4.4
             }
           }
         }
       },
       {
-        "time": "2026-12-19T05:00:00Z",
+        "time": "2026-12-19T04:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.6,
+              "air_temperature": 0.4,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 4.1,
-              "wind_from_direction": 137.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 0.7
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 3.5
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-19T06:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.8,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 4.5,
-              "wind_from_direction": 138.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "heavysleet"
-            },
-            "details": {
-              "precipitation_amount": 1.0
-            }
-          },
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 3.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-19T07:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.8,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 3.8,
+              "wind_speed": 4.3,
               "wind_from_direction": 141.0
             }
           },
@@ -1339,10 +556,97 @@
           },
           "next_6_hours": {
             "summary": {
-              "symbol_code": "lightsleet"
+              "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 2.1
+              "precipitation_amount": 4.8
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T05:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.7,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.4,
+              "wind_from_direction": 147.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.7
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.8
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T06:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.9,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.7,
+              "wind_from_direction": 147.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 4.3
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T07:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 1.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.2,
+              "wind_from_direction": 146.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.8
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 3.4
             }
           }
         }
@@ -1352,10 +656,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.9,
+              "air_temperature": 1.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.8,
-              "wind_from_direction": 137.0
+              "wind_speed": 4.3,
+              "wind_from_direction": 142.0
             }
           },
           "next_1_hours": {
@@ -1363,15 +667,15 @@
               "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 0.5
+              "precipitation_amount": 0.6
             }
           },
           "next_6_hours": {
             "summary": {
-              "symbol_code": "lightsleet"
+              "symbol_code": "sleet"
             },
             "details": {
-              "precipitation_amount": 1.4
+              "precipitation_amount": 2.7
             }
           }
         }
@@ -1381,10 +685,68 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.0,
+              "air_temperature": 1.4,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.7,
-              "wind_from_direction": 137.0
+              "wind_speed": 4.2,
+              "wind_from_direction": 139.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 2.3
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T10:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 1.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.5,
+              "wind_from_direction": 140.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.6
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.3
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T11:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 1.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.0,
+              "wind_from_direction": 138.0
             }
           },
           "next_1_hours": {
@@ -1392,7 +754,7 @@
               "symbol_code": "lightsleet"
             },
             "details": {
-              "precipitation_amount": 0.3
+              "precipitation_amount": 0.2
             }
           },
           "next_6_hours": {
@@ -1406,14 +768,188 @@
         }
       },
       {
-        "time": "2026-12-19T10:00:00Z",
+        "time": "2026-12-19T12:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 1.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.7,
+              "wind_from_direction": 130.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T13:00:00Z",
         "data": {
           "instant": {
             "details": {
               "air_temperature": 1.0,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.4,
-              "wind_from_direction": 136.0
+              "wind_speed": 2.5,
+              "wind_from_direction": 129.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T14:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.9,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.3,
+              "wind_from_direction": 124.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T15:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.9,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.4,
+              "wind_from_direction": 120.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T16:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.8,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.6,
+              "wind_from_direction": 118.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T17:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.8,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.6,
+              "wind_from_direction": 120.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.8
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T18:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.8,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.8,
+              "wind_from_direction": 120.0
             }
           },
           "next_1_hours": {
@@ -1435,14 +971,14 @@
         }
       },
       {
-        "time": "2026-12-19T11:00:00Z",
+        "time": "2026-12-19T19:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.1,
+              "air_temperature": 0.8,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.1,
-              "wind_from_direction": 135.0
+              "wind_speed": 2.7,
+              "wind_from_direction": 121.0
             }
           },
           "next_1_hours": {
@@ -1464,14 +1000,14 @@
         }
       },
       {
-        "time": "2026-12-19T12:00:00Z",
+        "time": "2026-12-19T20:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.0,
+              "air_temperature": 0.7,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.1,
-              "wind_from_direction": 133.0
+              "wind_speed": 2.4,
+              "wind_from_direction": 118.0
             }
           },
           "next_1_hours": {
@@ -1479,7 +1015,7 @@
               "symbol_code": "lightsleet"
             },
             "details": {
-              "precipitation_amount": 0.1
+              "precipitation_amount": 0.2
             }
           },
           "next_6_hours": {
@@ -1493,58 +1029,544 @@
         }
       },
       {
-        "time": "2026-12-19T13:00:00Z",
+        "time": "2026-12-19T21:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 1.0,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.8,
-              "wind_from_direction": 132.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 0.2
-            }
-          },
-          "next_6_hours": null
-        }
-      },
-      {
-        "time": "2026-12-19T14:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.9,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.5,
-              "wind_from_direction": 130.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 0.2
-            }
-          },
-          "next_6_hours": null
-        }
-      },
-      {
-        "time": "2026-12-19T15:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.9,
+              "air_temperature": 0.6,
               "cloud_area_fraction": 100.0,
               "wind_speed": 2.4,
+              "wind_from_direction": 112.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.5
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T22:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.6,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.5,
+              "wind_from_direction": 114.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.5
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-19T23:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.6,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.0,
+              "wind_from_direction": 115.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.8
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T00:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.5,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.4,
+              "wind_from_direction": 116.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.4
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T01:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.5,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.8,
+              "wind_from_direction": 115.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "fog"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 2.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T02:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.4,
+              "cloud_area_fraction": 99.9,
+              "wind_speed": 3.3,
+              "wind_from_direction": 104.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "fog"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 2.6
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T03:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.4,
+              "cloud_area_fraction": 99.9,
+              "wind_speed": 3.5,
+              "wind_from_direction": 99.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "fog"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 3.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T04:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.4,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.7,
+              "wind_from_direction": 104.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.4
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 3.2
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T05:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.4,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.7,
+              "wind_from_direction": 107.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.7
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 3.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T06:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.2,
+              "wind_from_direction": 106.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.8
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 2.5
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T07:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.0,
+              "wind_from_direction": 106.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "sleet"
+            },
+            "details": {
+              "precipitation_amount": 0.6
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T08:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.8,
+              "wind_from_direction": 106.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.4
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.6
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T09:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.4,
+              "wind_from_direction": 114.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.3
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 1.3
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T10:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.9,
+              "wind_from_direction": 119.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T11:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.8,
+              "wind_from_direction": 118.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.1
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T12:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.6,
+              "wind_from_direction": 119.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.9
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-20T13:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.4,
+              "wind_from_direction": 122.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.3
+            }
+          },
+          "next_6_hours": null
+        }
+      },
+      {
+        "time": "2026-12-20T14:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 2.1,
               "wind_from_direction": 125.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": null
+        }
+      },
+      {
+        "time": "2026-12-20T15:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 1.8,
+              "wind_from_direction": 129.0
+            }
+          },
+          "next_1_hours": {
+            "summary": {
+              "symbol_code": "lightsleet"
+            },
+            "details": {
+              "precipitation_amount": 0.2
+            }
+          },
+          "next_6_hours": null
+        }
+      },
+      {
+        "time": "2026-12-20T16:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.1,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 1.6,
+              "wind_from_direction": 133.0
             }
           },
           "next_1_hours": {
@@ -1559,14 +1581,14 @@
         }
       },
       {
-        "time": "2026-12-19T16:00:00Z",
+        "time": "2026-12-20T17:00:00Z",
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.9,
+              "air_temperature": -0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 2.5,
-              "wind_from_direction": 120.0
+              "wind_speed": 1.1,
+              "wind_from_direction": 130.0
             }
           },
           "next_1_hours": {
@@ -1574,120 +1596,10 @@
               "symbol_code": "lightsleet"
             },
             "details": {
-              "precipitation_amount": 0.2
+              "precipitation_amount": 0.1
             }
           },
           "next_6_hours": null
-        }
-      },
-      {
-        "time": "2026-12-19T17:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.8,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.4,
-              "wind_from_direction": 115.0
-            }
-          },
-          "next_1_hours": {
-            "summary": {
-              "symbol_code": "lightsleet"
-            },
-            "details": {
-              "precipitation_amount": 0.2
-            }
-          },
-          "next_6_hours": null
-        }
-      },
-      {
-        "time": "2026-12-19T18:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.9,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.3,
-              "wind_from_direction": 120.0
-            }
-          },
-          "next_1_hours": null,
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-20T00:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.6,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.1,
-              "wind_from_direction": 79.8
-            }
-          },
-          "next_1_hours": null,
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "cloudy"
-            },
-            "details": {
-              "precipitation_amount": 0.0
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-20T06:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.5,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.0,
-              "wind_from_direction": 78.6
-            }
-          },
-          "next_1_hours": null,
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 2.6
-            }
-          }
-        }
-      },
-      {
-        "time": "2026-12-20T12:00:00Z",
-        "data": {
-          "instant": {
-            "details": {
-              "air_temperature": 0.5,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 1.6,
-              "wind_from_direction": 80.2
-            }
-          },
-          "next_1_hours": null,
-          "next_6_hours": {
-            "summary": {
-              "symbol_code": "sleet"
-            },
-            "details": {
-              "precipitation_amount": 2.3
-            }
-          }
         }
       },
       {
@@ -1695,10 +1607,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.2,
+              "air_temperature": -0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.2,
-              "wind_from_direction": 77.8
+              "wind_speed": 0.8,
+              "wind_from_direction": 126.0
             }
           },
           "next_1_hours": null,
@@ -1717,10 +1629,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.3,
+              "air_temperature": 0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.1,
-              "wind_from_direction": 73.2
+              "wind_speed": 0.9,
+              "wind_from_direction": 72.0
             }
           },
           "next_1_hours": null,
@@ -1739,10 +1651,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.2,
+              "air_temperature": -0.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 0.9,
-              "wind_from_direction": 190.7
+              "wind_from_direction": 163.6
             }
           },
           "next_1_hours": null,
@@ -1761,10 +1673,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.2,
+              "air_temperature": 0.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.0,
-              "wind_from_direction": 200.5
+              "wind_from_direction": 203.5
             }
           },
           "next_1_hours": null,
@@ -1783,10 +1695,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.1,
+              "air_temperature": 0.0,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.1,
-              "wind_from_direction": 157.1
+              "wind_from_direction": 123.4
             }
           },
           "next_1_hours": null,
@@ -1805,10 +1717,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.1,
+              "air_temperature": 0.4,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.2,
-              "wind_from_direction": 72.1
+              "wind_from_direction": 68.8
             }
           },
           "next_1_hours": null,
@@ -1827,10 +1739,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.0,
+              "air_temperature": 0.3,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.3,
-              "wind_from_direction": 32.9
+              "wind_from_direction": 66.4
             }
           },
           "next_1_hours": null,
@@ -1849,10 +1761,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.4,
+              "air_temperature": 0.6,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.3,
-              "wind_from_direction": 107.0
+              "wind_speed": 1.2,
+              "wind_from_direction": 108.6
             }
           },
           "next_1_hours": null,
@@ -1871,10 +1783,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.2,
+              "air_temperature": 0.1,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.2,
-              "wind_from_direction": 106.7
+              "wind_speed": 1.1,
+              "wind_from_direction": 114.4
             }
           },
           "next_1_hours": null,
@@ -1893,10 +1805,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.3,
+              "air_temperature": 0.1,
               "cloud_area_fraction": 100.0,
               "wind_speed": 1.2,
-              "wind_from_direction": 335.5
+              "wind_from_direction": 155.0
             }
           },
           "next_1_hours": null,
@@ -1915,10 +1827,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.8,
+              "air_temperature": -0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.2,
-              "wind_from_direction": 333.3
+              "wind_speed": 1.4,
+              "wind_from_direction": 160.2
             }
           },
           "next_1_hours": null,
@@ -1937,10 +1849,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.7,
+              "air_temperature": 0.0,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.2,
-              "wind_from_direction": 331.9
+              "wind_speed": 1.5,
+              "wind_from_direction": 201.6
             }
           },
           "next_1_hours": null,
@@ -1959,10 +1871,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.4,
+              "air_temperature": -0.3,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.2,
-              "wind_from_direction": 331.1
+              "wind_speed": 1.7,
+              "wind_from_direction": 167.3
             }
           },
           "next_1_hours": null,
@@ -1981,10 +1893,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.6,
+              "air_temperature": -0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.3,
-              "wind_from_direction": 328.3
+              "wind_speed": 1.7,
+              "wind_from_direction": 110.7
             }
           },
           "next_1_hours": null,
@@ -2003,10 +1915,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.1,
+              "air_temperature": -0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 1.3,
-              "wind_from_direction": 193.0
+              "wind_speed": 1.6,
+              "wind_from_direction": 334.7
             }
           },
           "next_1_hours": null,
@@ -2025,10 +1937,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.7,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 1.4,
-              "wind_from_direction": 204.2
+              "air_temperature": -0.1,
+              "cloud_area_fraction": 96.9,
+              "wind_speed": 1.2,
+              "wind_from_direction": 339.3
             }
           },
           "next_1_hours": null,
@@ -2047,16 +1959,16 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.6,
-              "cloud_area_fraction": 62.5,
-              "wind_speed": 1.6,
-              "wind_from_direction": 196.2
+              "air_temperature": -2.1,
+              "cloud_area_fraction": 99.2,
+              "wind_speed": 1.2,
+              "wind_from_direction": 336.1
             }
           },
           "next_1_hours": null,
           "next_6_hours": {
             "summary": {
-              "symbol_code": "partlycloudy_night"
+              "symbol_code": "cloudy"
             },
             "details": {
               "precipitation_amount": 0.0
@@ -2069,10 +1981,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -2.0,
-              "cloud_area_fraction": 99.2,
-              "wind_speed": 1.8,
-              "wind_from_direction": 194.4
+              "air_temperature": -2.2,
+              "cloud_area_fraction": 98.4,
+              "wind_speed": 1.4,
+              "wind_from_direction": 337.6
             }
           },
           "next_1_hours": null,
@@ -2091,19 +2003,19 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -1.8,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.2,
-              "wind_from_direction": 196.5
+              "air_temperature": -2.2,
+              "cloud_area_fraction": 61.7,
+              "wind_speed": 1.2,
+              "wind_from_direction": 198.4
             }
           },
           "next_1_hours": null,
           "next_6_hours": {
             "summary": {
-              "symbol_code": "lightsnow"
+              "symbol_code": "partlycloudy_day"
             },
             "details": {
-              "precipitation_amount": 2.2
+              "precipitation_amount": 0.0
             }
           }
         }
@@ -2113,16 +2025,16 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.0,
-              "cloud_area_fraction": 100.0,
-              "wind_speed": 2.4,
-              "wind_from_direction": 194.5
+              "air_temperature": -1.3,
+              "cloud_area_fraction": 79.7,
+              "wind_speed": 1.5,
+              "wind_from_direction": 196.3
             }
           },
           "next_1_hours": null,
           "next_6_hours": {
             "summary": {
-              "symbol_code": "cloudy"
+              "symbol_code": "partlycloudy_day"
             },
             "details": {
               "precipitation_amount": 0.0
@@ -2135,10 +2047,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.4,
+              "air_temperature": -2.0,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 2.6,
-              "wind_from_direction": 194.7
+              "wind_speed": 1.5,
+              "wind_from_direction": 194.6
             }
           },
           "next_1_hours": null,
@@ -2157,10 +2069,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.5,
+              "air_temperature": -0.9,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 2.5,
-              "wind_from_direction": 189.7
+              "wind_speed": 2.0,
+              "wind_from_direction": 204.2
             }
           },
           "next_1_hours": null,
@@ -2179,10 +2091,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.4,
+              "air_temperature": -0.6,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.3,
-              "wind_from_direction": 192.9
+              "wind_speed": 2.5,
+              "wind_from_direction": 201.0
             }
           },
           "next_1_hours": null,
@@ -2201,19 +2113,19 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.2,
+              "air_temperature": 0.4,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.2,
-              "wind_from_direction": 194.8
+              "wind_speed": 3.0,
+              "wind_from_direction": 200.6
             }
           },
           "next_1_hours": null,
           "next_6_hours": {
             "summary": {
-              "symbol_code": "snow"
+              "symbol_code": "cloudy"
             },
             "details": {
-              "precipitation_amount": 2.6
+              "precipitation_amount": 0.0
             }
           }
         }
@@ -2223,10 +2135,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": 0.0,
+              "air_temperature": 0.4,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 3.2,
-              "wind_from_direction": 191.8
+              "wind_speed": 3.8,
+              "wind_from_direction": 199.8
             }
           },
           "next_1_hours": null,
@@ -2245,10 +2157,10 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.4,
+              "air_temperature": 0.2,
               "cloud_area_fraction": 100.0,
-              "wind_speed": 2.5,
-              "wind_from_direction": 199.0
+              "wind_speed": 3.6,
+              "wind_from_direction": 205.7
             }
           },
           "next_1_hours": null,
@@ -2267,10 +2179,98 @@
         "data": {
           "instant": {
             "details": {
-              "air_temperature": -0.7,
-              "cloud_area_fraction": 87.1,
-              "wind_speed": 2.8,
-              "wind_from_direction": 201.7
+              "air_temperature": -0.2,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.5,
+              "wind_from_direction": 200.3
+            }
+          },
+          "next_1_hours": null,
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "cloudy"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-27T12:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.1,
+              "cloud_area_fraction": 88.3,
+              "wind_speed": 3.5,
+              "wind_from_direction": 197.4
+            }
+          },
+          "next_1_hours": null,
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "cloudy"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-27T18:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": -0.5,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.7,
+              "wind_from_direction": 194.1
+            }
+          },
+          "next_1_hours": null,
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "cloudy"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-28T00:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.0,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 3.8,
+              "wind_from_direction": 201.2
+            }
+          },
+          "next_1_hours": null,
+          "next_6_hours": {
+            "summary": {
+              "symbol_code": "cloudy"
+            },
+            "details": {
+              "precipitation_amount": 0.0
+            }
+          }
+        }
+      },
+      {
+        "time": "2026-12-28T06:00:00Z",
+        "data": {
+          "instant": {
+            "details": {
+              "air_temperature": 0.3,
+              "cloud_area_fraction": 100.0,
+              "wind_speed": 4.1,
+              "wind_from_direction": 198.7
             }
           },
           "next_1_hours": null,
